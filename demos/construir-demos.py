@@ -40,7 +40,7 @@ BRANDS = {
         hours=None, hours_h="Horario por confirmar con el spa",
         pay="Medios de pago por confirmar",
         ig="https://www.instagram.com/imperiospa.med", tt="https://www.tiktok.com/@imperiospa_",
-        logo_html='<img src="logo-imperio.png" alt="Imperio">',
+        logo_html='<span class="lg"><img class="sym" src="https://www.imperiospa.com.co/images/favicon.ico" alt=""><img class="wd" src="logo-imperio.png" alt="Imperio"></span>',
         hero_img=U % ("1544161515-4ab6ce6db874", 1600), hero_pos="70% 30%",
         h1="Un ritual de calma. <em>Digno de un imperio.</em>",
         tagline="Spa de masajes relajantes en Laureles, Medellín",
@@ -188,7 +188,7 @@ def build(key, b):
     css += EXTRA_CSS
     if key == "imperio":
         # Línea gráfica del sitio actual: degradado azul noche, dorado, Rubik y botones con texto púrpura
-        css += ".nav .logo img{height:20px}.foot .logo img{height:30px;margin-bottom:16px}.laurel{display:none}h1,h2,h3,h4{letter-spacing:-.01em}.hero h1{font-weight:500}.head-c h2{font-weight:500}.hero,.end{background:linear-gradient(135deg,#1F2D3D 0%,#0F1720 100%)}.btn.dark{background:#fff;color:#633991;border-color:#E2D9E5}.btn.dark:hover{background:#F3ECF5}.tagline{color:#C9A55C}\n"
+        css += ".lg{display:inline-flex;align-items:center;gap:10px}.nav .logo .sym{height:44px}.nav .logo .wd{height:18px}.foot .lg{flex-direction:column;gap:8px;margin-bottom:16px}.foot .logo .sym{height:84px;margin:0}.foot .logo .wd{height:26px;margin:0}.laurel{display:none}h1,h2,h3,h4{letter-spacing:-.01em}.hero h1{font-weight:500}.head-c h2{font-weight:500}.hero,.end{background:linear-gradient(135deg,#1F2D3D 0%,#0F1720 100%)}.btn.dark{background:#fff;color:#633991;border-color:#E2D9E5}.btn.dark:hover{background:#F3ECF5}.tagline{color:#C9A55C}\n"
     else:
         css += ".nav .logo img{height:50px}.foot .logo img{height:84px}.laurel{display:none}.head-c h2{font-weight:700}\n"
 
