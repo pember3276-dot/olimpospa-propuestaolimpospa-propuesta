@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Genera los demos de rediseño de Imperio Spa y Thao Spa a partir de la base de Olimpo (v4-2).
+
+Uso:  python3 demos/construir-demos.py     (desde la raíz del repositorio)
+Salida: imperio/index.html y thao/index.html
+Son maquetas con noindex. Los datos salen del sitio actual de cada marca (dic 2026).
+"""
+import json, re, pathlib, html
+from urllib.parse import quote
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = (ROOT / "v4-2" / "index.html").read_text(encoding="utf-8")
+
+CSS = re.search(r"<style>(.*?)</style>", SRC, re.S).group(1)
+SYMBOLS = re.search(r'(<svg width="0" height="0".*?</svg>)', SRC, re.S).group(1)
+JS = re.search(r"<script>\n(\(function\(\)\{.*?)</script>\n</body>", SRC, re.S).group(1)
+
+U = "https://images.unsplash.com/photo-%s?w=%d&q=70&auto=format&fit=crop"
+T = "https://thaospa.com.co/wp-content/uploads/2025/09/"
+
+
+def rgb(h):
+    h = h.lstrip("#")
+    return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+
+
+BRANDS = {
+    "imperio": dict(
+        name="Imperio Spa", full="Imperio Spa Medellín", domain="imperiospa.com.co",
+        title="Imperio Spa Medellín | Masajes Relajantes en Laureles",
+        desc="Masajes relajantes en Laureles, Medellín, en un espacio privado y exclusivo. Atención personalizada, piedras volcánicas y aromaterapia. Escríbenos por WhatsApp.",
+        fonts="Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500;600",
+        head='"Cinzel",Georgia,serif', serif='"Cormorant Garamond",Georgia,serif', body='"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif',
+        c=dict(ink="#1C0F2B", ink2="#3A2060", gold="#D9A93F", goldhi="#EDC66A", golddeep="#86610F", salvia="#CFC3DD",
+               bg="#FAF6F1", card="#FFFDF9", sand="#EEE5F1", line="#E2D6E6", muted="#5E5368", text="#3B3145",
+               lite="#E6DEEE", strip="#F1E9F3", chip="#FBF0D4", g1="#FFFBF5", g2="#F3E9F4", lb="18,9,28"),
+        phone="573012295396", phone_h="+57 301 229 5396",
+        addr="Carrera 77B #48B-41", zone="Laureles, Medellín", addr_ok=True,
+        hours=None, hours_h="Horario por confirmar con el spa",
+        pay="Medios de pago por confirmar",
+        ig="https://www.instagram.com/imperiospa.med", tt="https://www.tiktok.com/@imperiospa_",
+        logo_html='<span class="wm"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 24h32M6 20l-3-13 9 7 8-12 8 12 9-7-3 13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>IMPERIO</span>',
+        hero_img=U % ("1544161515-4ab6ce6db874", 1600), hero_pos="70% 30%",
+        h1="Un ritual de calma. <em>Digno de un imperio.</em>",
+        tagline="Spa de masajes relajantes en Laureles, Medellín",
+        sub="Masajes de cuerpo completo, piedras volcánicas, exfoliación y vela aromática en un espacio privado, con atención personalizada.",
+        gal_title="Un espacio pensado para desconectarte",
+        gallery=[(U % (i, 700), a) for i, a in [
+            ("1600334129128-685c5582fd35", "Masaje con piedras volcánicas"),
+            ("1519823551278-64ac92734fb1", "Masaje de espalda"),
+            ("1515377905703-c4788e51af15", "Aceites de aromaterapia"),
+            ("1582719478250-c89cae4dc85b", "Habitación privada con luz natural"),
+            ("1560750588-73207b1ef5b8", "Zona de descanso del spa"),
+            ("1620733723572-11c53f73a416", "Velas y aromas"),
+            ("1507652313519-d4e9174996dd", "Tina de relajación"),
+            ("1610402601271-5b4bd5b3eba4", "Piedras calientes sobre la espalda"),
+        ]],
+        gal_note="Imágenes de referencia de banco de fotos. Se reemplazan por las fotos reales de Imperio Spa.",
+        team_eyebrow="Nuestras terapeutas", team_h2="Atención cálida, discreta y profesional",
+        team_p=["En Imperio Spa cada sesión es privada y a tu ritmo, en un ambiente elegante pensado para soltar el estrés del día.",
+                "Más de 3.500 clientes nos han visitado en Medellín. Escríbenos y te contamos qué terapeutas están disponibles hoy."],
+        icons=[("i-wreath", "Ambiente exclusivo"), ("i-stones", "Piedras volcánicas"), ("i-lotus", "Aromaterapia")],
+        pill="Bebida de bienvenida incluida en todos los masajes",
+        svc_note="Valores tomados del catálogo actual de Imperio Spa. Sesiones de 60 minutos; Trono Sagrado dura 90 minutos.",
+        cards=[
+            ("i-lotus", "Masaje relajante", "Masaje privado de cuerpo completo para liberar la tensión acumulada y recuperar la calma.", [("Imperio", "$160.000"), ("Romano", "$190.000")]),
+            ("i-stones", "Experiencia exclusiva", "Piedras volcánicas, exfoliación y vela aromática. Trono Sagrado es nuestra sesión VIP de 90 minutos.", [("Volcán Explosivo", "$220.000"), ("Trono Sagrado", "$350.000")]),
+            ("i-people", "Masaje a 4 y 6 manos", "Dos o tres terapeutas trabajan en armonía para una experiencia más envolvente.", [("Ritual Supremo", "$320.000"), ("Emperador", "$430.000")]),
+            ("i-hearts", "Experiencia en pareja", "Un momento para compartir y hacer una pausa juntos en un entorno tranquilo.", [("Dúo Imperial", "$200.000"), ("Pareja", "$300.000")]),
+        ],
+        offers=[("Masaje Imperio", 160000), ("Masaje Romano", 190000), ("Masaje Volcán Explosivo", 220000), ("Trono Sagrado (VIP, 90 min)", 350000),
+                ("Ritual Supremo (4 manos)", 320000), ("Emperador (6 manos)", 430000), ("Dúo Imperial (parejas)", 200000), ("Masaje en pareja", 300000)],
+        reviews=None,
+        includes=None,
+        foot_p="Estamos en Laureles, una de las zonas más convenientes de Medellín. Escríbenos antes de llegar; nuestro equipo te orientará con discreción.",
+        foot_svc=["Imperio y Romano", "Volcán Explosivo", "Trono Sagrado", "4 y 6 manos", "Parejas"],
+        near="Laureles, sector Estadio",
+    ),
+    "thao": dict(
+        name="Thao Spa", full="Thao Spa Medellín", domain="thaospa.com.co",
+        title="Thao Spa Medellín | Masajes Relajantes y Bienestar",
+        desc="Un refugio de bienestar para cuerpo y mente en Medellín. Masajes relajantes con aromaterapia, piedras volcánicas y aceites japoneses. Escríbenos por WhatsApp.",
+        fonts="Montserrat+Alternates:wght@500;600;700&family=Montserrat:wght@500;600;700&family=Manrope:wght@400;500;600",
+        head='"Montserrat Alternates","Helvetica Neue",Arial,sans-serif', serif='"Montserrat","Helvetica Neue",Arial,sans-serif', body='"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif',
+        c=dict(ink="#0F1720", ink2="#1F2D3D", gold="#D4AF37", goldhi="#E6C866", golddeep="#876A10", salvia="#B8C4D1",
+               bg="#F6F7F9", card="#FFFFFF", sand="#E9EDF2", line="#D9DFE7", muted="#54595F", text="#333D49",
+               lite="#DCE3EB", strip="#ECEFF3", chip="#FBF3D9", g1="#FFFFFF", g2="#EDF1F6", lb="8,13,19"),
+        phone="573009977124", phone_h="+57 300 997 7124",
+        addr=None, zone="Medellín", addr_ok=False,
+        hours=("12:00", "19:00"), hours_h="Lunes a sábado de 12 pm a 7 pm",
+        pay="Medios de pago por confirmar",
+        ig="https://instagram.com/thaospa_massage", tt="https://tiktok.com/@thaospa_",
+        logo_html='<img src="%slogo-Thao_2.webp" alt="Thao">' % T,
+        hero_img=T + "Fotos-Hero_Thao-01.webp", hero_pos="30% 50%",
+        h1="Un refugio de bienestar <em>para cuerpo y mente.</em>",
+        tagline="Masajes relajantes en Medellín",
+        sub="Aromaterapia, piedras volcánicas, velas de aceite y aceites japoneses en un entorno de lujo y confort, con atención personalizada.",
+        gal_title="Déjate llevar por una experiencia de relajación",
+        gallery=[(T + f, a) for f, a in [
+            ("Fotos-Hero_Thao-02.webp", "Masaje de espalda"),
+            ("Fotos-Hero_Thao-03.webp", "Masaje con piedras volcánicas"),
+            ("Fotos-Hero_Thao-05.webp", "Masaje relajante"),
+            ("Fotos-Hero_Thao-06.webp", "Masaje con pindas herbales"),
+            ("Fotos-Hero_Thao-08.webp", "Masaje en pareja"),
+            ("Fotos-Hero_Thao-07.webp", "Masaje de espalda en camilla"),
+            ("Fotos-Hero_Thao-04.webp", "Masaje en pareja con piedras"),
+            ("Fotos-Hero_Thao-01.webp", "Habitación con velas"),
+        ]],
+        gal_note="Imágenes tomadas del sitio actual de Thao Spa, usadas como referencia. Se reemplazan por fotos reales de las habitaciones.",
+        team_eyebrow="Nuestras especialistas", team_h2="Manos expertas, atención personalizada",
+        team_p=["En Thao Spa cada sesión combina aromaterapia, música suave y aceites japoneses para llevarte a un estado de calma profunda.",
+                "Escríbenos y te contamos qué especialistas están disponibles hoy."],
+        icons=[("i-lotus", "Aromaterapia"), ("i-stones", "Piedras volcánicas"), ("i-wreath", "Entorno de lujo")],
+        pill="Sesiones de 60 minutos con bebida de bienvenida y ducha",
+        svc_note="Valores tomados del sitio actual de Thao Spa. Todos incluyen bebida de bienvenida, ducha, aromaterapia, toalla y aceite y gel japonés.",
+        cards=[
+            ("i-lotus", "Masaje relajante", "El masaje de la casa: ambiente tranquilo, aromas envolventes y música suave. Volcánico suma piedras calientes en la espalda.", [("Thao", "$150.000"), ("Volcánico", "$180.000")]),
+            ("i-stones", "Experiencias especiales", "Happy Explosivo une piedras volcánicas y vela de aceite. También tenemos un masaje diseñado para mujeres.", [("Happy Explosivo", "$210.000"), ("Mujeres", "$150.000")]),
+            ("i-people", "Masaje a 4 y 6 manos", "Dos o tres especialistas trabajan en perfecta sincronía para una relajación y desconexión completas.", [("4 Manos", "$300.000"), ("Faraón", "$430.000")]),
+            ("i-hearts", "Experiencia en pareja", "Un momento para compartir y fortalecer la complicidad en un entorno tranquilo.", [("Dúo Thao", "$200.000"), ("Parejas", "$300.000")]),
+        ],
+        offers=[("Masaje Thao", 150000), ("Masaje Volcánico", 180000), ("Masaje Happy Explosivo", 210000), ("Masaje para mujeres", 150000),
+                ("Masaje 4 Manos", 300000), ("Masaje Faraón (6 manos)", 430000), ("Dúo Thao (parejas)", 200000), ("Masaje Parejas", 300000)],
+        reviews=[("Kei K.", "Fui con mi pareja y nos pareció genial, el lugar está impecable, se puede pagar con transferencia y el masaje es excelente."),
+                 ("Ricardo G.", "Un lugar muy agradable con cómodas instalaciones, el trabajo es muy profesional, totalmente recomendado."),
+                 ("Wilson C.", "Excelente servicio, impecable lugar.")],
+        includes=[("thao-aromaterapia-1.jpg", "Aromaterapia"), ("thao-toalla-1.jpg", "Toalla"), ("thao-bebida.jpg", "Bebida de bienvenida"), ("thao-ducha-1.jpg", "Ducha"),
+                  ("thao-velas-1.jpg", "Velas de aceite"), ("thao-piedras.jpg", "Piedras volcánicas"), ("thao-aceite-1.jpg", "Aceite y gel japonés"), ("thao-masajistas-1.jpg", "Terapeuta")],
+        foot_p="Un refugio de bienestar en Medellín. Escríbenos antes de venir; nuestro equipo te orientará con discreción.",
+        foot_svc=["Thao y Volcánico", "Happy Explosivo", "Mujeres", "4 Manos y Faraón", "Parejas"],
+        near="Dirección exacta por confirmar",
+    ),
+}
+
+EXTRA_CSS = """
+/* Ajustes propios de los demos */
+.draft{position:relative;z-index:31;font-size:.78rem;line-height:1.4}
+.wm{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;letter-spacing:.22em;font-size:1.15rem;color:var(--gold)}
+.wm svg{width:30px;height:21px}
+.foot .wm{font-size:1.5rem;margin-bottom:14px}.foot .wm svg{width:40px;height:28px}
+.nav .logo{text-decoration:none;display:flex;align-items:center}
+.foot .logo{text-decoration:none;display:inline-block}
+.track figure{position:relative}
+.ref{position:absolute;left:8px;top:8px;z-index:1;background:rgba(0,0,0,.6);color:#fff;font-size:.66rem;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:999px;pointer-events:none}
+.hero .ref{left:auto;right:16px;top:auto;bottom:14px;z-index:2}
+.diosas{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.d-gal{grid-template-columns:repeat(3,1fr)}
+.d-card.soon{aspect-ratio:1/1.05;cursor:pointer;text-decoration:none}
+.d-card.soon svg{width:44%;height:auto;color:var(--gold);opacity:.75;margin-top:-30px}
+.cta{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.cta .mini{height:230px}
+.inc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;text-align:center;font-size:.84rem;font-weight:600;line-height:1.3}
+.inc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid var(--gold);margin-bottom:8px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rev .st{color:var(--gold-deep);letter-spacing:.15em}
+.rev p{margin:8px 0 12px;font-size:.94rem}
+.rev b{font-family:var(--head);font-size:.9rem}
+.rev small{display:block;color:var(--muted);font-size:.76rem}
+.tbc{color:var(--gold);font-style:italic}
+@media (max-width:1100px){.diosas{grid-template-columns:1fr}.cta{grid-template-columns:1fr}.inc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.d-gal{grid-template-columns:1fr 1fr}.revs{grid-template-columns:1fr}.chip b{font-size:.95rem}.chips{flex-wrap:wrap}}
+"""
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def build(key, b):
+    c = b["c"]
+    css = CSS
+    for old, new in [
+        ("#001E19", c["ink"]), ("#07382F", c["ink2"]), ("#E4C45D", c["gold"]), ("#F3D982", c["goldhi"]), ("#9A7416", c["golddeep"]),
+        ("#B9CBC3", c["salvia"]), ("#FBF6EE", c["bg"]), ("#FFFCF6", c["card"]), ("#F3E9D6", c["sand"]), ("#E8DCC3", c["line"]),
+        ("#51635C", c["muted"]), ("#33443E", c["text"]), ("#DDE5E0", c["lite"]), ("#E3EBE6", c["lite"]), ("#DCE6E1", c["lite"]),
+        ("#F3EEDD", c["strip"]), ("#FBF0D4", c["chip"]), ("#FFFBF3", c["g1"]), ("#F8EEDC", c["g2"]),
+        ("rgba(0,30,25,", "rgba(%s," % rgb(c["ink"])), ("rgba(228,196,93,", "rgba(%s," % rgb(c["gold"])), ("rgba(0,20,16,", "rgba(%s," % c["lb"]),
+        ('"Geist","Helvetica Neue",Arial,sans-serif', b["head"]), ('"Lora",Georgia,"Times New Roman",serif', b["serif"]),
+        ('"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif', b["body"]),
+        ("object-position:100% 40%", "object-position:" + b["hero_pos"]), ("object-position:78% 40%", "object-position:" + b["hero_pos"]),
+    ]:
+        assert old in css, old
+        css = css.replace(old, new)
+    css += EXTRA_CSS
+    if key == "imperio":
+        css += "h1,h2,h3,h4{letter-spacing:.01em}.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);max-width:16ch}.exp h3,.chip,.pill-line span,.head-c h2{font-family:var(--serif)}.head-c h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}.chip b{font-size:1.15rem}.exp h3{font-size:1.4rem}\n"
+    else:
+        css += ".nav .logo img{height:50px}.foot .logo img{height:84px}.laurel{display:none}.head-c h2{font-weight:700}\n"
+
+    msg = "Hola, vengo de su sitio web, deseo agendar un masaje"
+    place = (b["addr"] + ", " if b["addr"] else "") + b["zone"]
+    q = quote(place)
+    maps = "https://www.google.com/maps/search/?api=1&amp;query=" + q
+    embed = "https://www.google.com/maps?q=%s&amp;z=%d&amp;output=embed" % (q, 15 if b["addr"] else 12)
+    url = "https://%s/" % b["domain"]
+
+    ld = {"@context": "https://schema.org", "@graph": [{
+        "@type": "DaySpa", "@id": url + "#negocio", "name": b["full"], "alternateName": [b["name"]],
+        "description": b["desc"], "url": url, "telephone": "+" + b["phone"],
+        "priceRange": "$%s - $%s COP" % ("{:,}".format(min(p for _, p in b["offers"])).replace(",", "."), "{:,}".format(max(p for _, p in b["offers"])).replace(",", ".")),
+        "address": {"@type": "PostalAddress", **({"streetAddress": b["addr"]} if b["addr"] else {}), "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"},
+        "areaServed": [{"@type": "City", "name": "Medellín"}],
+        **({"openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": b["hours"][0], "closes": b["hours"][1]}]} if b["hours"] else {}),
+        "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": "+" + b["phone"], "url": "https://wa.me/" + b["phone"], "availableLanguage": ["es"]},
+        "sameAs": [b["ig"], b["tt"]],
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Masajes y valores", "itemListElement": [
+            {"@type": "Offer", "price": str(p), "priceCurrency": "COP", "itemOffered": {"@type": "Service", "name": n}} for n, p in b["offers"]]},
+    }, {"@type": "WebSite", "@id": url + "#sitio", "url": url, "name": b["full"], "inLanguage": "es-CO", "publisher": {"@id": url + "#negocio"}}]}
+
+    wa = lambda label, cls="btn", m=msg: '<a class="%s" data-wa="%s">%s</a>' % (cls, e(m), label)
+    logo = b["logo_html"]
+    team_id = "especialistas"
+
+    gal = "\n".join('      <figure><span class="ref">Imagen de referencia</span><img src="%s" alt="%s" loading="lazy"></figure>' % (e(s), e(a)) for s, a in b["gallery"])
+    cards = ""
+    for i, (ico, h3, p, chips) in enumerate(b["cards"], 1):
+        names = " o ".join(n for n, _ in chips)
+        cards += ('    <article class="exp"><span class="num">%02d</span><svg class="ico"><use href="#%s"/></svg>\n'
+                  '      <div><h3>%s</h3><p>%s</p></div>\n'
+                  '      <div class="side"><div class="chips">%s</div>\n'
+                  '        <a class="btn dark" data-wa="%s"><svg><use href="#i-cal"/></svg>Consultar disponibilidad →</a></div></article>\n') % (
+            i, ico, e(h3), e(p), "".join('<span class="chip"><i>%s</i><b>%s</b></span>' % (e(n), v) for n, v in chips),
+            e("%s: %s (%s)" % (msg, h3, names)))
+    ph = "".join('<a class="d-card soon" data-wa="%s"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="20" cy="14" r="6.5"/><path d="M7 36c0-8 6-13 13-13s13 5 13 13"/></svg><span><b>Terapeuta %d</b>Foto y nombre por confirmar</span></a>' % (e(msg), n) for n in range(1, 7))
+
+    inc = ""
+    if b["includes"]:
+        inc = ('<section class="sec wrap" id="incluye">\n  <div class="head-c"><span class="eyebrow both">En cada sesión</span><h2>¿Qué incluyen nuestros masajes?</h2></div>\n  <div class="inc">%s</div>\n</section>\n'
+               % "".join('<div><img src="%s" alt="" loading="lazy">%s</div>' % (T + f, e(n)) for f, n in b["includes"]))
+    revs = ""
+    if b["reviews"]:
+        revs = ('<section class="sec wrap" id="resenas">\n  <div class="head-c"><span class="eyebrow both">Reseñas de Google</span><h2>Lo que dicen quienes nos visitan</h2><p>Calificación “Excelente” con base en 23 reseñas, según el sitio actual de Thao Spa.</p></div>\n  <div class="revs">%s</div>\n  <p class="note">Reseñas reales publicadas en el sitio actual. En el sitio final se enlazan al Perfil de Google.</p>\n</section>\n'
+                % "".join('<div class="rev"><div class="st" aria-label="5 de 5">★★★★★</div><p>%s</p><b>%s</b><small>Reseña en Google</small></div>' % (e(t), e(n)) for n, t in b["reviews"]))
+
+    nav_items = [("#espacios", "Espacios"), ("#" + team_id, "Terapeutas"), ("#masajes", "Masajes")] + ([("#resenas", "Reseñas")] if b["reviews"] else [])
+    addr_li = ("<li>%s, Laureles</li><li>%s</li>" % (e(b["addr"]), e(b["near"]))) if b["addr"] else '<li class="tbc">%s</li>' % e(b["near"])
+    hours_li = ("<li>%s</li>" % e(b["hours_h"])) if b["hours"] else '<li class="tbc">%s</li>' % e(b["hours_h"])
+    addr_label = e(place) if b["addr"] else "Medellín · dirección por confirmar"
+
+    body = f"""
+{SYMBOLS}
+
+<div class="draft"><b>Demo de rediseño para {e(b['name'])}</b> · Propuesta para aprobación, no es el sitio en vivo · Las fotos son de referencia y los datos salen del sitio actual</div>
+
+<div class="navwrap" id="top"><div class="wrap">
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="{e(b['name'])}, inicio">{logo}</a>
+    <ul>
+      {''.join('<li><a href="%s">%s</a></li>' % x for x in nav_items)}
+    </ul>
+    {wa('Agenda tu masaje ↗')}
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </header>
+</div></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menú principal">
+  {''.join('<a href="%s">%s</a>' % x for x in nav_items)}
+  {wa('Agenda tu masaje ↗')}
+</nav>
+
+<main>
+<section class="hero">
+  <img class="bg" src="{e(b['hero_img'])}" alt="">
+  <span class="ref">Imagen de referencia</span>
+  <div class="wrap">
+    <h1>{b['h1']}</h1>
+    <p class="tagline">{e(b['tagline'])}</p>
+    <p class="sub">{e(b['sub'])}</p>
+    <div class="acts">
+      {wa('Agenda tu masaje ↗')}
+      <a class="btn ghost" href="#masajes">Masajes y valores ↗</a>
+      <a class="btn ghost" href="#{team_id}">Ver terapeutas ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="espacios">
+  <div class="head-c"><span class="eyebrow both">Espacios del spa</span><h2>{e(b['gal_title'])}</h2></div>
+  <div class="car-wrap"><div class="car">
+    <button type="button" class="arrow pv" id="espPv" aria-label="Fotos anteriores">‹</button>
+    <div class="track" id="espTrack" tabindex="0" aria-label="Galería de espacios, desliza para ver más">
+{gal}
+    </div>
+    <button type="button" class="arrow nx" id="espNx" aria-label="Más fotos">›</button>
+  </div></div>
+  <p class="note">{e(b['gal_note'])} Toca una foto para ampliarla.</p>
+</section>
+
+{inc}
+<section class="sec wrap" id="{team_id}">
+  <div class="diosas">
+    <div class="d-txt">
+      <span class="eyebrow">{e(b['team_eyebrow'])}</span>
+      <h2>{e(b['team_h2'])}</h2>
+      {''.join('<p>%s</p>' % e(p) for p in b['team_p'])}
+      <div class="icons">
+        {''.join('<div><svg><use href="#%s"/></svg>%s</div>' % (i, e(t)) for i, t in b['icons'])}
+      </div>
+      {wa('Escríbenos por WhatsApp →', 'btn dark')}
+    </div>
+    <div class="d-gal">{ph}</div>
+  </div>
+  <p class="note">Aquí van las fotos y los nombres reales de las terapeutas cuando el spa los entregue.</p>
+</section>
+
+<section class="sec wrap" id="masajes">
+  <div class="head-c exp-head">
+    <span class="eyebrow both">Masajes relajantes Medellín</span><br>
+    <h2><svg class="laurel"><use href="#i-laurel"/></svg>Elige tu experiencia<svg class="laurel r"><use href="#i-laurel"/></svg></h2>
+    <p>{e(b['svc_note'])}</p>
+    <div class="pill-line"><span><svg><use href="#i-lotus"/></svg>{e(b['pill'])}</span></div>
+  </div>
+  <div class="exps">
+{cards}  </div>
+</section>
+
+{revs}
+<div class="strip" id="reservar">
+  <h2>Empieza hoy tu momento de bienestar</h2>
+  <p>Estamos en {e(b['zone'])}. Escríbenos por WhatsApp y te atendemos de inmediato.</p>
+</div>
+</main>
+
+<div class="end"><div class="end-in">
+  <div class="cta">
+    <div><h2>¿Listo para sentirte mejor?</h2><p>Habla directamente con un asesor de {e(b['name'])} y elige el masaje que más te guste. Sin llenar formularios ni esperar.</p>
+      {wa('Agenda tu masaje ↗')}</div>
+    <div class="mini">
+      <iframe title="Mapa de ubicación de {e(b['name'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{embed}"></iframe>
+      <a href="{maps}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>{addr_label}<span>↗</span></a>
+    </div>
+  </div>
+  <footer class="foot">
+    <div><a class="logo" href="#top">{logo}</a><p>{e(b['foot_p'])}</p></div>
+    <div><h4>Enlaces</h4><ul>{''.join('<li><a href="%s">%s</a></li>' % x for x in nav_items)}</ul></div>
+    <div><h4>Masajes</h4><ul>{''.join('<li><a href="#masajes">%s</a></li>' % e(s) for s in b['foot_svc'])}</ul></div>
+    <div><h4>Horarios y pagos</h4><ul>{hours_li}<li class="tbc">{e(b['pay'])}</li></ul></div>
+    <div><h4>Contacto</h4><ul>{addr_li}<li><a href="https://wa.me/{b['phone']}" target="_blank" rel="noopener">{b['phone_h']}</a></li><li><a href="{b['ig']}" target="_blank" rel="noopener">Instagram</a> · <a href="{b['tt']}" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </footer>
+  <div class="foot-base"><span>© 2026 {e(b['full'])}</span><span>Privacidad · Términos</span></div>
+</div></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><img id="lbImg" alt=""><button type="button" class="x" id="lbX" aria-label="Cerrar">✕</button><button type="button" class="pv" id="lbPv" aria-label="Foto anterior">←</button><button type="button" class="nx" id="lbNx" aria-label="Foto siguiente">→</button><div class="cap"><span id="lbCap"></span><a class="btn" id="lbBook" target="_blank" rel="noopener" hidden>Reservar ↗</a></div></div>
+
+<div class="bot" id="bot" role="dialog" aria-label="Asistente virtual de {e(b['name'])}">
+  <header><div>Asistente virtual<small>Respuestas al instante</small></div><button type="button" id="botX" aria-label="Cerrar asistente">✕</button></header>
+  <div class="log" id="botLog" aria-live="polite"></div>
+  <div class="opts" id="botOpts"></div>
+  <form id="botForm"><input id="botIn" autocomplete="off" placeholder="Escribe tu mensaje…" aria-label="Escribe tu mensaje"><button type="submit" aria-label="Enviar">➤</button></form>
+</div>
+<button type="button" class="bot-btn" id="botBtn" aria-expanded="false" aria-controls="bot" aria-label="Abrir asistente virtual"><svg><use href="#i-chat"/></svg></button>
+<a class="wa" data-wa="{e(msg)}" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+
+<nav class="mbar" aria-label="Acciones rápidas">
+  <a data-wa="{e(msg)}">WhatsApp</a>
+  <a href="{maps}" target="_blank" rel="noopener">Cómo llegar</a>
+  <a href="#masajes">Masajes</a>
+</nav>
+"""
+
+    # Script: se reutiliza el de Olimpo con los datos de cada marca
+    js = JS
+    def sub(old, new, count=1):
+        nonlocal js
+        assert old in js, old[:60]
+        js = js.replace(old, new) if count == 0 else js.replace(old, new, count)
+    sub("https://wa.me/573043635398?text=", "https://wa.me/%s?text=" % b["phone"])
+    sub(",skokka:'D1',mileroticos:'D2',photoprepagos:'D3'", "")
+    sub("'olRef'", "'%sRef'" % key, 0)
+    sub("Carrera 77B #48B-41, Laureles, Medellín", place, 0)
+    # Terapeutas, video y fachada no existen en los demos
+    js = re.sub(r"  // Terapeutas\..*?\n\n", "", js, flags=re.S)
+    js = re.sub(r"  // Video\n.*?\n\n", "", js, flags=re.S)
+    js = re.sub(r"  var cards=.*?\n  \$\('ctaPic'\).*?\n", "", js, flags=re.S)
+    assert "team" not in js.replace("teamSet", "") and "ctaPic" not in js and "video" not in js
+    horario = ("Nuestro horario es de %s." % b["hours_h"].lower().replace("lunes", "lunes")) if b["hours"] else "Escríbenos y te confirmamos el horario de hoy."
+    sub("Hola, soy la asistente virtual de Olimpo. Nuestro horario es de 11 am a 7 pm de lunes a sábado, y domingos bajo reserva.", "Hola, soy la asistente virtual de %s. %s" % (b["name"], horario))
+    lst = lambda items: "li([" + ",".join("['%s','%s']" % (n, "$" + "{:,}".format(p).replace(",", ".")) for n, p in items) + "])"
+    pare = [o for o in b["offers"] if "areja" in o[0]]
+    js = re.sub(r"  var pareja=.*?\n", "  var pareja=%s;\n" % lst(pare)[3:-1], js)
+    js = re.sub(r"li\(\[\['Olimpo'.*?\]\]\)", lambda m: lst(b["offers"]), js)
+    ubic = ("Atendemos de %s. Estamos en %s." % (b["hours_h"].lower(), place)) if b["hours"] and b["addr"] else \
+           ("Estamos en %s. Escríbenos y te confirmamos el horario de hoy." % place) if b["addr"] else \
+           ("Atendemos de %s, en Medellín. Escríbenos y te enviamos la ubicación exacta." % b["hours_h"].lower())
+    sub("Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en la %s." % place, ubic)
+    if not b["addr"]:
+        js = re.sub(r"<iframe title=\"Mapa\".*?</iframe><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"'\+MAPS\+'\">Cómo llegar ↗</a>", "'+waBtn+'", js)
+    assert "Olimpo" not in js and "olimpo" not in js, re.findall(r".{30}[Oo]limpo.{30}", js)
+
+    out = f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- DEMO con noindex. Al publicar en {b['domain']}, cambiar por: <meta name="robots" content="index, follow, max-image-preview:large"> -->
+<meta name="robots" content="noindex, nofollow">
+<title>{e(b['title'])}</title>
+<meta name="description" content="{e(b['desc'])}">
+<link rel="canonical" href="{url}">
+<meta name="geo.region" content="CO-ANT">
+<meta name="geo.placename" content="{e(b['zone'])}">
+<meta name="theme-color" content="{c['ink']}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="{e(b['full'])}">
+<meta property="og:title" content="{e(b['title'])}">
+<meta property="og:description" content="{e(b['desc'])}">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=1)}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={b['fonts']}&display=swap">
+<style>{css}</style>
+</head>
+<body>
+{body}
+<script>
+{js}</script>
+</body>
+</html>
+"""
+    low = out.lower()
+    for w in ("olimpo", "placer", "sensorial", "erótic", "erotic", "voyer", "desnud"):
+        assert w not in low, (key, w, re.findall(r".{40}%s.{20}" % w, low)[:2])
+    d = ROOT / key
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(out, encoding="utf-8")
+    print(key, len(out))
+
+
+for k, v in BRANDS.items():
+    build(k, v)
