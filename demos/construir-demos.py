@@ -29,17 +29,18 @@ BRANDS = {
         name="Imperio Spa", full="Imperio Spa Medellín", domain="imperiospa.com.co",
         title="Imperio Spa Medellín | Masajes Relajantes en Laureles",
         desc="Masajes relajantes en Laureles, Medellín, en un espacio privado y exclusivo. Atención personalizada, piedras volcánicas y aromaterapia. Escríbenos por WhatsApp.",
-        fonts="Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Open+Sans:wght@400;500;600",
-        head='"Cinzel",Georgia,serif', serif='"Cormorant Garamond",Georgia,serif', body='"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif',
-        c=dict(ink="#1C0F2B", ink2="#3A2060", gold="#D9A93F", goldhi="#EDC66A", golddeep="#86610F", salvia="#CFC3DD",
-               bg="#FAF6F1", card="#FFFDF9", sand="#EEE5F1", line="#E2D6E6", muted="#5E5368", text="#3B3145",
-               lite="#E6DEEE", strip="#F1E9F3", chip="#FBF0D4", g1="#FFFBF5", g2="#F3E9F4", lb="18,9,28"),
+        fonts="Rubik:wght@400;500;600;700",
+        head='"Rubik","Helvetica Neue",Arial,sans-serif', serif='"Rubik","Helvetica Neue",Arial,sans-serif', body='"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif',
+        c=dict(ink="#0F1720", ink2="#1F2D3D", gold="#D4AF37", goldhi="#E3C55E", golddeep="#8A6D14", salvia="#959094",
+               bg="#FAF6FB", card="#FFFFFF", sand="#EFE8F1", line="#E2D9E5", muted="#5C5960", text="#343A40",
+               lite="#DDE2E8", strip="#F1EAF3", chip="#FBF3D9", g1="#FFFFFF", g2="#F3ECF5", lb="8,13,19"),
+        icon="https://www.imperiospa.com.co/images/favicon.ico",
         phone="573012295396", phone_h="+57 301 229 5396",
         addr="Carrera 77B #48B-41", zone="Laureles, Medellín", addr_ok=True,
         hours=None, hours_h="Horario por confirmar con el spa",
         pay="Medios de pago por confirmar",
         ig="https://www.instagram.com/imperiospa.med", tt="https://www.tiktok.com/@imperiospa_",
-        logo_html='<span class="wm"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 24h32M6 20l-3-13 9 7 8-12 8 12 9-7-3 13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>IMPERIO</span>',
+        logo_html='<img src="logo-imperio.png" alt="Imperio">',
         hero_img=U % ("1544161515-4ab6ce6db874", 1600), hero_pos="70% 30%",
         h1="Un ritual de calma. <em>Digno de un imperio.</em>",
         tagline="Spa de masajes relajantes en Laureles, Medellín",
@@ -85,6 +86,7 @@ BRANDS = {
         c=dict(ink="#0F1720", ink2="#1F2D3D", gold="#D4AF37", goldhi="#E6C866", golddeep="#876A10", salvia="#B8C4D1",
                bg="#F6F7F9", card="#FFFFFF", sand="#E9EDF2", line="#D9DFE7", muted="#54595F", text="#333D49",
                lite="#DCE3EB", strip="#ECEFF3", chip="#FBF3D9", g1="#FFFFFF", g2="#EDF1F6", lb="8,13,19"),
+        icon=T + "logo-Thao_2.webp",
         phone="573009977124", phone_h="+57 300 997 7124",
         addr=None, zone="Medellín", addr_ok=False,
         hours=("12:00", "19:00"), hours_h="Lunes a sábado de 12 pm a 7 pm",
@@ -185,7 +187,8 @@ def build(key, b):
         css = css.replace(old, new)
     css += EXTRA_CSS
     if key == "imperio":
-        css += "h1,h2,h3,h4{letter-spacing:.01em}.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);max-width:16ch}.exp h3,.chip,.pill-line span,.head-c h2{font-family:var(--serif)}.head-c h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}.chip b{font-size:1.15rem}.exp h3{font-size:1.4rem}\n"
+        # Línea gráfica del sitio actual: degradado azul noche, dorado, Rubik y botones con texto púrpura
+        css += ".nav .logo img{height:20px}.foot .logo img{height:30px;margin-bottom:16px}.laurel{display:none}h1,h2,h3,h4{letter-spacing:-.01em}.hero h1{font-weight:500}.head-c h2{font-weight:500}.hero,.end{background:linear-gradient(135deg,#1F2D3D 0%,#0F1720 100%)}.btn.dark{background:#fff;color:#633991;border-color:#E2D9E5}.btn.dark:hover{background:#F3ECF5}.tagline{color:#C9A55C}\n"
     else:
         css += ".nav .logo img{height:50px}.foot .logo img{height:84px}.laurel{display:none}.head-c h2{font-weight:700}\n"
 
@@ -401,6 +404,7 @@ def build(key, b):
 <meta name="geo.region" content="CO-ANT">
 <meta name="geo.placename" content="{e(b['zone'])}">
 <meta name="theme-color" content="{c['ink']}">
+<link rel="icon" href="{b['icon']}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="{e(b['full'])}">
