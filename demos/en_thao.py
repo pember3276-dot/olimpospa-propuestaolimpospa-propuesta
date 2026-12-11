@@ -78,11 +78,10 @@ PAIRS = [
  ('<small>Reseña en Google</small>', '<small>Google review, translated from Spanish</small>'),
  # Cierre y pie
  ('Empieza hoy tu momento de bienestar', 'Start your moment of wellness today'),
- ('Estamos en Medellín. Escríbenos por WhatsApp y te atendemos de inmediato.', 'We are in Medellín. Message us on WhatsApp and we will help you right away.'),
+ ('Estamos en Belén, Medellín. Escríbenos por WhatsApp y te atendemos de inmediato.', 'We are in Belén, Medellín. Message us on WhatsApp and we will help you right away.'),
  ('¿Listo para sentirte mejor?', 'Ready to feel better?'),
  ('Habla directamente con un asesor de Thao Spa y elige el masaje que más te guste. Sin llenar formularios ni esperar.', 'Talk directly with a Thao Spa advisor and choose the massage you like best. No forms, no waiting.'),
  ('Mapa de ubicación de Thao Spa', 'Map showing Thao Spa'),
- ('Thao Spa · Ver en Google Maps', 'Thao Spa · View on Google Maps'),
  ('Estamos en una de las zonas más convenientes de Medellín para visitantes y residentes. Escríbenos antes de llegar; nuestro equipo te orientará con discreción.', 'We are in one of the most convenient areas of Medellín for visitors and residents. Message us before you arrive and our team will guide you discreetly.'),
  ('<h4>Enlaces</h4>', '<h4>Links</h4>'),
  ('<h4>Masajes</h4>', '<h4>Massages</h4>'),
@@ -129,7 +128,9 @@ PAIRS = [
  ("['Masaje a 4 manos',", "['4 hands massage',"), ("['Masaje a 6 manos',", "['6 hands massage',"),
  ("['Pareja',", "['Couple',"), ("['Pareja VIP',", "['Couple VIP',"),
  ("'Experiencia para parejas','Tenemos dos experiencias para parejas:'", "'Couples experience','We have two experiences for couples:'"),
- ("'Horario y ubicación','Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en Medellín, cerca a laureles, manila y el poblado. Escríbenos y te enviamos la ubicación exacta.'", "'Hours and location','We are open Monday to Saturday from 11 am to 7 pm, and Sundays by appointment. We are in Medellín, close to Laureles, Manila and El Poblado. Message us and we will send you the exact location.'"),
+ ("'Horario y ubicación','Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en la Carrera 66B #30B-42, Belén, Medellín.", "'Hours and location','We are open Monday to Saturday from 11 am to 7 pm, and Sundays by appointment. We are at Carrera 66B #30B-42, Belén, Medellín."),
+ ('<iframe title="Mapa"', '<iframe title="Map"'),
+ ('">Cómo llegar ↗</a>', '">Directions ↗</a>'),
  ("'Quiero reservar','Perfecto. Toca el botón y te atendemos de inmediato por WhatsApp.'", "'I want to book','Great. Tap the button and we will help you right away on WhatsApp.'"),
  ("/precio|valor|cu[aá]nto|masaje/.test(s)?0:/pareja/.test(s)?1:/reserv|agend|cita/", "/precio|valor|cu[aá]nto|masaje|price|cost|how much|massage/.test(s)?0:/pareja|couple/.test(s)?1:/reserv|agend|cita|book|appointment/"),
 ]

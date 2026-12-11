@@ -90,10 +90,10 @@ BRANDS = {
                lite="#DCE3EB", strip="#ECEFF3", chip="#FBF3D9", g1="#FFFFFF", g2="#EDF1F6", lb="8,13,19"),
         icon="logo-thao.png",
         phone="573009977124", phone_h="+57 300 997 7124",
-        addr=None, zone="Medellín", addr_ok=False, map_q="Thao Spa Medellín",
+        addr="Carrera 66B #30B-42", zone="Belén, Medellín", barrio="Belén", addr_ok=True,
         hours=("11:00", "19:00"), hours_h="Lunes a sábado de 11 am a 7 pm", sunday="Domingos bajo reserva",
         pay=["Efectivo: pesos colombianos y dólares", "Transferencia"],
-        ig="https://instagram.com/thaospa_massage", tt="https://tiktok.com/@thaospa_",
+        ig="https://www.instagram.com/thao.med", tt="https://tiktok.com/@thaospa_",
         logo_html='<img src="logo-thao.webp" alt="Thao" width="300" height="239">',
         hero_img="img/espacio-4.webp", hero_pos="50% 62%",
         h1="Un refugio de bienestar <em>para cuerpo y mente.</em>",
@@ -241,7 +241,7 @@ def build(key, b):
                 % (e(b.get("rev_title", "Lo que dicen quienes nos visitan")), "".join('<div class="rev"><div class="st" aria-label="5 de 5">★★★★★</div><p>%s</p><b>%s</b><small>Reseña en Google</small></div>' % (e(t), e(n)) for n, t in b["reviews"])))
 
     nav_items = [("#espacios", "Espacios"), ("#" + team_id, "Terapeutas"), ("#masajes", "Masajes")] + ([("#resenas", "Reseñas")] if b["reviews"] else [])
-    addr_li = ("<li>%s, Laureles</li><li>%s</li>" % (e(b["addr"]), e(b["near"]))) if b["addr"] else ('<li>%s</li>' if real else '<li class="tbc">%s</li>') % e(b["near"])
+    addr_li = ("<li>%s, %s</li><li>%s</li>" % (e(b["addr"]), e(b.get("barrio", "Laureles")), e(b["near"]))) if b["addr"] else ('<li>%s</li>' if real else '<li class="tbc">%s</li>') % e(b["near"])
     hours_li = ("<li>%s</li>" % e(b["hours_h"])) if b["hours"] else '<li class="tbc">%s</li>' % e(b["hours_h"])
     if b.get("sunday"):
         hours_li += "<li>%s</li>" % e(b["sunday"])
@@ -406,7 +406,7 @@ def build(key, b):
     pare = [o for o in b["offers"] if "areja" in o[0]]
     js = re.sub(r"  var pareja=.*?\n", "  var pareja=%s;\n" % lst(pare)[3:-1], js)
     js = re.sub(r"li\(\[\['Olimpo'.*?\]\]\)", lambda m: lst(b["offers"]), js)
-    ubic = ("Atendemos de %s. Estamos en %s." % (b["hours_h"].lower(), place)) if b["hours"] and b["addr"] else \
+    ubic = ("Atendemos de %s%s. Estamos en la %s." % (b["hours_h"].lower(), (", y " + b["sunday"].lower()) if b.get("sunday") else "", place)) if b["hours"] and b["addr"] else \
            ("Estamos en %s. Escríbenos y te confirmamos el horario de hoy." % place) if b["addr"] else \
            ("Atendemos de %s%s. Estamos en Medellín, %s. Escríbenos y te enviamos la ubicación exacta." % (b["hours_h"].lower(), (", y " + b["sunday"].lower()) if b.get("sunday") else "", b["near"].lower()))
     sub("Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en la %s." % place, ubic)
