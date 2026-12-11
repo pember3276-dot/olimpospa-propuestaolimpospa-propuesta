@@ -92,7 +92,7 @@ BRANDS = {
         phone="573009977124", phone_h="+57 300 997 7124",
         addr="Carrera 66B #30B-42", zone="Belén, Medellín", barrio="Belén", addr_ok=True,
         hours=("11:00", "19:00"), hours_h="Lunes a sábado de 11 am a 7 pm", sunday="Domingos bajo reserva",
-        pay=["Efectivo: pesos colombianos y dólares", "Transferencia"],
+        pay=["Efectivo: pesos colombianos y dólares", "Transferencia", "Tarjeta"], pay_ld="Cash, Bank transfer, Credit Card, Debit Card",
         ig="https://www.instagram.com/thao.med", tt="https://tiktok.com/@thaospa_",
         logo_html='<img src="logo-thao.webp" alt="Thao" width="300" height="239">',
         hero_img="img/espacio-4.webp", hero_pos="50% 62%",
@@ -205,6 +205,7 @@ def build(key, b):
         "address": {"@type": "PostalAddress", **({"streetAddress": b["addr"]} if b["addr"] else {}), "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"},
         "areaServed": [{"@type": "City", "name": "Medellín"}],
         **({"openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": b["hours"][0], "closes": b["hours"][1]}]} if b["hours"] else {}),
+        **({"paymentAccepted": b["pay_ld"], "currenciesAccepted": "COP, USD"} if b.get("pay_ld") else {}),
         "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": "+" + b["phone"], "url": "https://wa.me/" + b["phone"], "availableLanguage": ["es"]},
         "sameAs": [b["ig"], b["tt"]],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Masajes y valores", "itemListElement": [

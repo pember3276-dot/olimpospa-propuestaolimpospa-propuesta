@@ -83,6 +83,7 @@ PAIRS = [
  ('<li>Domingos bajo reserva</li>', '<li>Sundays by appointment</li>'),
  ('Efectivo: pesos colombianos y dólares', 'Cash: Colombian pesos and US dollars'),
  ('<li>Transferencia</li>', '<li>Bank transfer</li>'),
+ ('<li>Tarjeta</li>', '<li>Card</li>'),
  ('<h4>Contacto</h4>', '<h4>Contact</h4>'),
  ('<li>Cerca a Laureles, Manila y El Poblado</li>', '<li>Close to Laureles, Manila and El Poblado</li>'),
  ('Privacidad · Términos', 'Privacy · Terms'),
