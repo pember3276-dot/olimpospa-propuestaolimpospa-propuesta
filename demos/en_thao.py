@@ -17,7 +17,6 @@ PAIRS = [
  ('>Espacios</a>', '>Spaces</a>'),
  ('>Terapeutas</a>', '>Therapists</a>'),
  ('>Masajes</a>', '>Massages</a>'),
- ('>Reseñas</a>', '>Reviews</a>'),
  ('Agenda tu masaje ↗', 'Book your massage ↗'),
  ('aria-label="Abrir menú"', 'aria-label="Open menu"'),
  ('aria-label="Menú principal"', 'aria-label="Main menu"'),
@@ -67,15 +66,6 @@ PAIRS = [
  ('<i>4 manos</i>', '<i>4 hands</i>'), ('<i>6 manos</i>', '<i>6 hands</i>'),
  ('<i>Pareja</i>', '<i>Couple</i>'), ('<i>Pareja VIP</i>', '<i>Couple VIP</i>'),
  ('Consultar disponibilidad →', 'Check availability →'),
- # Reseñas
- ('>Reseñas de Google<', '>Google reviews<'),
- ('La confianza de miles de clientes en Medellín', 'Trusted by thousands of clients in Medellín'),
- ('Calificación “Excelente” en Google, con base en 23 reseñas.', 'Rated “Excellent” on Google, based on 23 reviews.'),
- ('aria-label="5 de 5"', 'aria-label="5 out of 5"'),
- ('Fui con mi pareja y nos pareció genial, el lugar está impecable, se puede pagar con transferencia y el masaje es excelente.', 'I went with my partner and we loved it. The place is spotless, you can pay by bank transfer and the massage is excellent.'),
- ('Un lugar muy agradable con cómodas instalaciones, el trabajo es muy profesional, totalmente recomendado.', 'A very pleasant place with comfortable facilities. The work is very professional, fully recommended.'),
- ('Excelente servicio, impecable lugar.', 'Excellent service, spotless place.'),
- ('<small>Reseña en Google</small>', '<small>Google review, translated from Spanish</small>'),
  # Cierre y pie
  ('Empieza hoy tu momento de bienestar', 'Start your moment of wellness today'),
  ('Estamos en Belén, Medellín. Escríbenos por WhatsApp y te atendemos de inmediato.', 'We are in Belén, Medellín. Message us on WhatsApp and we will help you right away.'),
