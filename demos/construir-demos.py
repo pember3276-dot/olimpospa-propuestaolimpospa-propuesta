@@ -26,6 +26,7 @@ def rgb(h):
 
 BRANDS = {
     "imperio": dict(
+        live=True,
         name="Imperio Spa", full="Imperio Spa Medellín", domain="imperiospa.com.co",
         title="Imperio Spa Medellín | Masajes Relajantes en Laureles",
         desc="Masajes relajantes en Laureles, Medellín, en un espacio privado y exclusivo. Atención personalizada, piedras volcánicas y aromaterapia. Escríbenos por WhatsApp.",
@@ -180,7 +181,8 @@ def build(key, b):
         css = css.replace(old, new)
     css += EXTRA_CSS
     real = b.get("real", False)
-    prod = PROD and real
+    prod = PROD and (real or b.get("live"))
+    live = prod and not real  # publicado con fotos de referencia y datos del sitio anterior
     if not real:
         css += ".diosas{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.d-gal{grid-template-columns:repeat(3,1fr)}@media (max-width:1100px){.diosas{grid-template-columns:1fr}}@media (max-width:640px){.d-gal{grid-template-columns:1fr 1fr}}\n"
     else:
@@ -214,6 +216,11 @@ def build(key, b):
 
     wa = lambda label, cls="btn", m=msg: '<a class="%s" data-wa="%s">%s</a>' % (cls, e(m), label)
     logo = b["logo_html"]
+    if live:
+        b = dict(b, icon="favicon.ico", hours_h="Escríbenos y te confirmamos el horario de hoy", pay="Consulta los medios de pago por WhatsApp",
+                 gal_note="Imágenes de referencia.",
+                 svc_note="Sesiones de 60 minutos; Trono Sagrado dura 90 minutos.")
+        logo = logo.replace("https://www.imperiospa.com.co/images/favicon.ico", "favicon.ico")
     team_id = "especialistas"
 
     gal = "\n".join('      <figure>%s<img src="%s" alt="%s" loading="lazy"></figure>' % ("" if real else '<span class="ref">Imagen de referencia</span>', e(s), e(a)) for s, a in b["gallery"])
@@ -234,6 +241,9 @@ def build(key, b):
                % "".join('<div><img src="%s" alt="" loading="lazy">%s</div>' % (T + f, e(n)) for f, n in b["includes"]))
     if real:
         ph = ""
+    if live:
+        ph = "".join('<figure class="d-card ref-card"><span class="ref">Imagen de referencia</span><img src="%s" alt="%s" loading="lazy"></figure>' % (e(s_.replace("w=700", "w=500")), e(a)) for s_, a in b["gallery"][:3])
+        css += ".d-card.ref-card{position:relative;margin:0;aspect-ratio:1/1.25;overflow:hidden;border-radius:18px}.d-card.ref-card img{width:100%;height:100%;object-fit:cover;display:block}.d-card.ref-card{cursor:default}.d-card.ref-card .ref{inset:8px auto auto 8px;padding:3px 9px;background:rgba(0,0,0,.6);color:#fff;font-size:.66rem}.tbc{color:inherit;font-style:normal}\n"
     revs = ""
     if b["reviews"]:
         revs = ('<section class="sec wrap" id="resenas">\n  <div class="head-c"><span class="eyebrow both">Reseñas de Google</span><h2>%s</h2><p>Calificación “Excelente” en Google, con base en 23 reseñas.</p></div>\n  <div class="revs">%s</div>\n</section>\n'
@@ -248,7 +258,7 @@ def build(key, b):
     draft = "" if prod else ('<div class="draft"><b>Vista previa del nuevo sitio de %s</b> · Todavía no es el sitio en vivo</div>' % e(b["name"]) if real else
         '<div class="draft"><b>Demo de rediseño para %s</b> · Propuesta para aprobación, no es el sitio en vivo · Las fotos son de referencia y los datos salen del sitio actual</div>' % e(b["name"]))
     vid = ('<div class="vid" id="vid"><div class="who"><img src="%s" alt="">%s</div><video id="video" playsinline preload="none" poster="img/video-poster.webp" src="img/video.mp4"></video><button type="button" class="play" id="play" aria-label="Reproducir video">▶</button></div>' % (b["icon"], e(b["name"]))) if real else ""
-    team_note = "" if real else '<p class="note">Aquí van las fotos y los nombres reales de las terapeutas cuando el spa los entregue.</p>'
+    team_note = "" if real or live else '<p class="note">Aquí van las fotos y los nombres reales de las terapeutas cuando el spa los entregue.</p>'
     en = b.get("en", False)
     lang_nav = '<span class="lang"><b>ES</b> · <a href="en/">EN</a></span>\n    ' if en else ""
     lang_mob = '<a href="en/" lang="en">English</a>' if en else ""
@@ -476,9 +486,10 @@ for k, v in BRANDS.items():
 if "--prod" in sys.argv:
     PROD = True
     for k, v in BRANDS.items():
-        if v.get("real"):
+        if v.get("real") or v.get("live"):
             build(k, v)
             dst = ROOT / "produccion" / k
-            shutil.copytree(ROOT / k / "img", dst / "img", dirs_exist_ok=True)
+            if (ROOT / k / "img").exists():
+                shutil.copytree(ROOT / k / "img", dst / "img", dirs_exist_ok=True)
             for f in (ROOT / k).glob("logo-*"):
                 shutil.copy(f, dst / f.name)
