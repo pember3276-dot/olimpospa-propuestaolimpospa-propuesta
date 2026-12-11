@@ -5,7 +5,7 @@ Uso:  python3 demos/construir-demos.py     (desde la raíz del repositorio)
 Salida: imperio/index.html y thao/index.html
 Son maquetas con noindex. Los datos salen del sitio actual de cada marca (dic 2026).
 """
-import json, re, pathlib, html
+import json, re, pathlib, html, sys
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -78,7 +78,7 @@ BRANDS = {
         near="Laureles, sector Estadio",
     ),
     "thao": dict(
-        real=True,
+        real=True, en=True,
         name="Thao Spa", full="Thao Spa Medellín", domain="thaospa.com.co",
         title="Thao Spa Medellín | Masajes relajantes cerca de Laureles, Manila y El Poblado",
         desc="Masajes relajantes en Medellín para hombres y parejas: cuerpo completo, piedras volcánicas y aromaterapia en un ambiente zen y privado. Escríbenos por WhatsApp.",
@@ -186,7 +186,7 @@ def build(key, b):
     if not real:
         css += ".diosas{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.d-gal{grid-template-columns:repeat(3,1fr)}@media (max-width:1100px){.diosas{grid-template-columns:1fr}}@media (max-width:640px){.d-gal{grid-template-columns:1fr 1fr}}\n"
     else:
-        css += ".d-card{aspect-ratio:1/1.12}.vid .who img{width:auto;height:34px;border-radius:8px;padding:3px}\n"
+        css += ".lang a{color:inherit;text-decoration:none}.lang a:hover{color:var(--gold)}.d-card{aspect-ratio:1/1.12}.vid .who img{width:auto;height:34px;border-radius:8px;padding:3px}\n"
     if key == "imperio":
         # Línea gráfica del sitio actual: degradado azul noche, dorado, Rubik y botones con texto púrpura
         css += ".lg{display:inline-flex;align-items:center;gap:10px}.nav .logo .sym{height:44px}.nav .logo .wd{height:18px}.foot .lg{flex-direction:column;gap:8px;margin-bottom:16px}.foot .logo .sym{height:84px;margin:0}.foot .logo .wd{height:26px;margin:0}.laurel{display:none}h1,h2,h3,h4{letter-spacing:-.01em}.hero h1{font-weight:500}.head-c h2{font-weight:500}.hero,.end{background:linear-gradient(135deg,#1F2D3D 0%,#0F1720 100%)}.btn.dark{background:#fff;color:#633991;border-color:#E2D9E5}.btn.dark:hover{background:#F3ECF5}.tagline{color:#C9A55C}\n"
@@ -250,6 +250,10 @@ def build(key, b):
         '<div class="draft"><b>Demo de rediseño para %s</b> · Propuesta para aprobación, no es el sitio en vivo · Las fotos son de referencia y los datos salen del sitio actual</div>' % e(b["name"]))
     vid = ('<div class="vid" id="vid"><div class="who"><img src="%s" alt="">%s</div><video id="video" playsinline preload="none" poster="img/video-poster.webp" src="img/video.mp4"></video><button type="button" class="play" id="play" aria-label="Reproducir video">▶</button></div>' % (b["icon"], e(b["name"]))) if real else ""
     team_note = "" if real else '<p class="note">Aquí van las fotos y los nombres reales de las terapeutas cuando el spa los entregue.</p>'
+    en = b.get("en", False)
+    lang_nav = '<span class="lang"><b>ES</b> · <a href="en/">EN</a></span>\n    ' if en else ""
+    lang_mob = '<a href="en/" lang="en">English</a>' if en else ""
+    hreflang = ('<link rel="alternate" hreflang="es" href="%s">\n<link rel="alternate" hreflang="en" href="%sen/">\n<link rel="alternate" hreflang="x-default" href="%s">\n' % (url, url, url)) if en else ""
     hero_ref = "" if real else '<span class="ref">Imagen de referencia</span>'
     robots = "index, follow, max-image-preview:large" if prod else "noindex, nofollow"
     og_img = ('<meta property="og:image" content="%simg/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:image" content="%simg/og.jpg">\n' % (url, url)) if real else ""
@@ -270,12 +274,12 @@ def build(key, b):
     <ul>
       {''.join('<li><a href="%s">%s</a></li>' % x for x in nav_items)}
     </ul>
-    {wa('Agenda tu masaje ↗')}
+    {lang_nav}{wa('Agenda tu masaje ↗')}
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </header>
 </div></div>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Menú principal">
-  {''.join('<a href="%s">%s</a>' % x for x in nav_items)}
+  {''.join('<a href="%s">%s</a>' % x for x in nav_items)}{lang_mob}
   {wa('Agenda tu masaje ↗')}
 </nav>
 
@@ -425,7 +429,7 @@ def build(key, b):
 <meta name="robots" content="{robots}">
 <title>{e(b['title'])}</title>
 <meta name="description" content="{e(b['desc'])}">
-{kw}<link rel="canonical" href="{url}">
+{kw}{hreflang}<link rel="canonical" href="{url}">
 <meta name="geo.region" content="CO-ANT">
 <meta name="geo.placename" content="{e(b['zone'])}">
 <meta name="theme-color" content="{c['ink']}">
@@ -458,6 +462,11 @@ def build(key, b):
     d = (ROOT / "produccion" / key) if prod else (ROOT / key)
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(out, encoding="utf-8")
+    if en:
+        sys.path.insert(0, str(pathlib.Path(__file__).parent))
+        mod = __import__("en_%s" % key)
+        (d / "en").mkdir(exist_ok=True)
+        (d / "en" / "index.html").write_text(mod.traducir(out), encoding="utf-8")
     print(key, len(out))
 
 
