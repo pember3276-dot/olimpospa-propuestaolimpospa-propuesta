@@ -38,7 +38,7 @@ BRANDS = {
                lite="#DDE2E8", strip="#F1EAF3", chip="#FBF3D9", g1="#FFFFFF", g2="#F3ECF5", lb="8,13,19"),
         icon="icono-imperio.png",
         phone="573012295396", phone_h="+57 301 229 5396",
-        addr="Carrera 77B #48B-41, interior 101", zone="Laureles, Medellín", addr_ok=True, map_q="Carrera 77B #48B-41, Laureles, Medellín",
+        addr="Carrera 77B #48B-41, interior 201", zone="Laureles, Medellín", addr_ok=True, map_q="Carrera 77B #48B-41, Laureles, Medellín",
         hours=("11:00", "19:00"), hours_h="Lunes a sábado de 11 am a 7 pm", sunday="Domingos bajo reserva",
         pay=["Efectivo: pesos colombianos y dólares", "Transferencia"], pay_ld="Cash, Bank transfer",
         ig="https://www.instagram.com/imperiospa.med", tt="https://www.tiktok.com/@imperiospa_",
