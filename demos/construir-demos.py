@@ -26,57 +26,53 @@ def rgb(h):
 
 BRANDS = {
     "imperio": dict(
-        live=True,
+        real=True, en=True,
         name="Imperio Spa", full="Imperio Spa Medellín", domain="imperiospa.com.co",
-        title="Imperio Spa Medellín | Masajes Relajantes en Laureles",
-        desc="Masajes relajantes en Laureles, Medellín, en un espacio privado y exclusivo. Atención personalizada, piedras volcánicas y aromaterapia. Escríbenos por WhatsApp.",
+        title="Imperio Spa Medellín | Masajes relajantes en Laureles, cerca a Manila y El Poblado",
+        desc="Descubre una experiencia de relajación única en Imperio Spa Medellín: masajes para hombres y parejas en un ambiente exclusivo y privado. Escríbenos por WhatsApp.",
+        keywords="spa Medellín, spa medellin, masajes Manila, masajes Poblado, masajes Medellín, spa Laureles, masajes relajantes, bienestar Medellín, Imperio Spa",
         fonts="Rubik:wght@400;500;600;700",
         head='"Rubik","Helvetica Neue",Arial,sans-serif', serif='"Rubik","Helvetica Neue",Arial,sans-serif', body='"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif',
         c=dict(ink="#0F1720", ink2="#1F2D3D", gold="#D4AF37", goldhi="#E3C55E", golddeep="#8A6D14", salvia="#959094",
                bg="#FAF6FB", card="#FFFFFF", sand="#EFE8F1", line="#E2D9E5", muted="#5C5960", text="#343A40",
                lite="#DDE2E8", strip="#F1EAF3", chip="#FBF3D9", g1="#FFFFFF", g2="#F3ECF5", lb="8,13,19"),
-        icon="https://www.imperiospa.com.co/images/favicon.ico",
+        icon="icono-imperio.png",
         phone="573012295396", phone_h="+57 301 229 5396",
         addr="Carrera 77B #48B-41", zone="Laureles, Medellín", addr_ok=True,
-        hours=None, hours_h="Horario por confirmar con el spa",
-        pay="Medios de pago por confirmar",
+        hours=("11:00", "19:00"), hours_h="Lunes a sábado de 11 am a 7 pm", sunday="Domingos bajo reserva",
+        pay=["Efectivo: pesos colombianos y dólares", "Transferencia"], pay_ld="Cash, Bank transfer",
         ig="https://www.instagram.com/imperiospa.med", tt="https://www.tiktok.com/@imperiospa_",
-        logo_html='<span class="lg"><img class="sym" src="https://www.imperiospa.com.co/images/favicon.ico" alt=""><img class="wd" src="logo-imperio.png" alt="Imperio"></span>',
-        hero_img=U % ("1544161515-4ab6ce6db874", 1600), hero_pos="70% 30%",
-        h1="Un ritual de calma. <em>Digno de un imperio.</em>",
-        tagline="Spa de masajes relajantes en Laureles, Medellín",
-        sub="Masajes de cuerpo completo, piedras volcánicas, exfoliación y vela aromática en un espacio privado, con atención personalizada.",
+        logo_html='<span class="lg"><img class="sym" src="simbolo-imperio.png" alt="" width="200" height="194"><img class="wd" src="logo-imperio.png" alt="Imperio" width="400" height="72"></span>',
+        hero_img="img/espacio-1.webp", hero_pos="50% 62%",
+        h1="Un refugio de bienestar <em>para cuerpo y mente.</em>",
+        tagline="Una experiencia inigualable en un entorno de lujo y confort",
+        sub="Masajes relajantes en Medellín, cerca a Laureles, Manila y El Poblado. Cuerpo completo, piedras volcánicas y aromaterapia con terapeutas profesionales.",
         gal_title="Un espacio pensado para desconectarte",
-        gallery=[(U % (i, 700), a) for i, a in [
-            ("1600334129128-685c5582fd35", "Masaje con piedras volcánicas"),
-            ("1519823551278-64ac92734fb1", "Masaje de espalda"),
-            ("1515377905703-c4788e51af15", "Aceites de aromaterapia"),
-            ("1582719478250-c89cae4dc85b", "Habitación privada con luz natural"),
-            ("1560750588-73207b1ef5b8", "Zona de descanso del spa"),
-            ("1620733723572-11c53f73a416", "Velas y aromas"),
-            ("1507652313519-d4e9174996dd", "Tina de relajación"),
-            ("1610402601271-5b4bd5b3eba4", "Piedras calientes sobre la espalda"),
-        ]],
-        gal_note="Imágenes de referencia de banco de fotos. Se reemplazan por las fotos reales de Imperio Spa.",
-        team_eyebrow="Nuestras terapeutas", team_h2="Atención cálida, discreta y profesional",
-        team_p=["En Imperio Spa cada sesión es privada y a tu ritmo, en un ambiente elegante pensado para soltar el estrés del día.",
-                "Más de 3.500 clientes nos han visitado en Medellín. Escríbenos y te contamos qué terapeutas están disponibles hoy."],
+        gallery=[("img/espacio-2.webp", "Recepción con el emblema de Imperio y velas"), ("img/espacio-1.webp", "Habitación con camilla, velas y palma"),
+                 ("img/espacio-3.webp", "Habitación con camilla, palmas y luz cálida"), ("img/espacio-4.webp", "Habitación con camilla y espejo iluminado"),
+                 ("img/espacio-5.webp", "Sala con cielo estrellado y sofá")],
+        gal_note="Galería de los espacios de Imperio Spa.",
+        team_eyebrow="Nuestras terapeutas", team_h2="Descubre un templo de relajación y bienestar en el corazón de Medellín",
+        team_p=["En Imperio Spa Massage cada detalle ha sido cuidadosamente diseñado para ofrecerte una experiencia exclusiva.",
+                "Déjate consentir por nuestras terapeutas y disfruta de masajes que liberan las tensiones y renuevan tu energía. Un templo dedicado al bienestar de tu cuerpo y la tranquilidad de tu mente."],
+        team=[("Camila", "terapeuta-1", "50% 4%"), ("Celeste", "terapeuta-2", "50% 14%"), ("Manu", "terapeuta-3", "50% 8%"),
+              ("Sara", "terapeuta-4", "50% 8%"), ("Gaby", "terapeuta-5", "50% 30%")],
         icons=[("i-wreath", "Ambiente exclusivo"), ("i-stones", "Piedras volcánicas"), ("i-lotus", "Aromaterapia")],
-        pill="Bebida de bienvenida incluida en todos los masajes",
-        svc_note="Valores tomados del catálogo actual de Imperio Spa. Sesiones de 60 minutos; Trono Sagrado dura 90 minutos.",
+        pill="Bebida de bienvenida y ducha al inicio y al final",
+        svc_note="Todos los masajes incluyen bebida de bienvenida y ducha al inicio y al final.",
         cards=[
-            ("i-lotus", "Masaje relajante", "Masaje privado de cuerpo completo para liberar la tensión acumulada y recuperar la calma.", [("Imperio", "$160.000"), ("Romano", "$190.000")]),
-            ("i-stones", "Experiencia exclusiva", "Piedras volcánicas, exfoliación y vela aromática. Trono Sagrado es nuestra sesión VIP de 90 minutos.", [("Volcán Explosivo", "$220.000"), ("Trono Sagrado", "$350.000")]),
-            ("i-people", "Masaje a 4 y 6 manos", "Dos o tres terapeutas trabajan en armonía para una experiencia más envolvente.", [("Ritual Supremo", "$320.000"), ("Emperador", "$430.000")]),
-            ("i-hearts", "Experiencia en pareja", "Un momento para compartir y hacer una pausa juntos en un entorno tranquilo.", [("Dúo Imperial", "$200.000"), ("Pareja", "$300.000")]),
+            ("i-lotus", "Masaje relajante", "Un masaje privado pensado para liberar tensión acumulada y recuperar una sensación de calma.", [("Imperio", "$160.000"), ("Romano", "$190.000")]),
+            ("i-stones", "Experiencia de bienestar exclusiva", "Una experiencia inmersiva de bienestar, con movimiento suave y atención en un espacio privado.", [("Volcán Explosivo", "$220.000"), ("Trono Sagrado", "$350.000")]),
+            ("i-people", "Masaje con dos o tres terapeutas", "Dos o tres terapeutas trabajan en armonía para ofrecer una experiencia de masaje más envolvente.", [("4 manos", "$320.000"), ("6 manos", "$430.000")]),
+            ("i-hearts", "Experiencia de bienestar en pareja", "Un momento para compartir, conectar y hacer una pausa juntos en un entorno tranquilo.", [("Pareja", "$220.000"), ("Pareja VIP", "$320.000")]),
         ],
-        offers=[("Masaje Imperio", 160000), ("Masaje Romano", 190000), ("Masaje Volcán Explosivo", 220000), ("Trono Sagrado (VIP, 90 min)", 350000),
-                ("Ritual Supremo (4 manos)", 320000), ("Emperador (6 manos)", 430000), ("Dúo Imperial (parejas)", 200000), ("Masaje en pareja", 300000)],
+        offers=[("Masaje Imperio", 160000), ("Masaje Romano", 190000), ("Masaje Volcán Explosivo", 220000), ("Trono Sagrado", 350000),
+                ("Masaje a 4 manos", 320000), ("Masaje a 6 manos", 430000), ("Pareja", 220000), ("Pareja VIP", 320000)],
         reviews=None,
         includes=None,
-        foot_p="Estamos en Laureles, una de las zonas más convenientes de Medellín. Escríbenos antes de llegar; nuestro equipo te orientará con discreción.",
+        foot_p="Estamos en una de las zonas más convenientes de Medellín para visitantes y residentes. Escríbenos antes de llegar; nuestro equipo te orientará con discreción.",
         foot_svc=["Imperio y Romano", "Volcán Explosivo", "Trono Sagrado", "4 y 6 manos", "Parejas"],
-        near="Laureles, sector Estadio",
+        near="Cerca a Manila y El Poblado",
     ),
     "thao": dict(
         real=True, en=True,
@@ -189,7 +185,7 @@ def build(key, b):
         css += ".lang a{color:inherit;text-decoration:none}.lang a:hover{color:var(--gold)}.d-card{aspect-ratio:1/1.12}.vid .who img{width:auto;height:34px;border-radius:8px;padding:3px}\n"
     if key == "imperio":
         # Línea gráfica del sitio actual: degradado azul noche, dorado, Rubik y botones con texto púrpura
-        css += ".lg{display:inline-flex;align-items:center;gap:10px}.nav .logo .sym{height:44px}.nav .logo .wd{height:18px}.foot .lg{flex-direction:column;gap:8px;margin-bottom:16px}.foot .logo .sym{height:84px;margin:0}.foot .logo .wd{height:26px;margin:0}.laurel{display:none}h1,h2,h3,h4{letter-spacing:-.01em}.hero h1{font-weight:500}.head-c h2{font-weight:500}.hero,.end{background:linear-gradient(135deg,#1F2D3D 0%,#0F1720 100%)}.btn.dark{background:#fff;color:#633991;border-color:#E2D9E5}.btn.dark:hover{background:#F3ECF5}.tagline{color:#C9A55C}\n"
+        css += ".lg{display:inline-flex;align-items:center;gap:10px}.nav .logo .sym{height:44px;width:auto}.nav .logo .wd{height:18px;width:auto}.foot .logo img{width:auto}.foot .lg{flex-direction:column;gap:8px;margin-bottom:16px}.foot .logo .sym{height:84px;margin:0}.foot .logo .wd{height:26px;margin:0}.laurel{display:none}h1,h2,h3,h4{letter-spacing:-.01em}.hero h1{font-weight:500}.head-c h2{font-weight:500}.hero,.end{background:linear-gradient(135deg,#1F2D3D 0%,#0F1720 100%)}.btn.dark{background:#fff;color:#633991;border-color:#E2D9E5}.btn.dark:hover{background:#F3ECF5}.tagline{color:#C9A55C}\n"
     else:
         css += ".nav .logo img{height:50px}.foot .logo img{height:84px}.laurel{display:none}.head-c h2{font-weight:700}\n"
 
@@ -491,5 +487,6 @@ if "--prod" in sys.argv:
             dst = ROOT / "produccion" / k
             if (ROOT / k / "img").exists():
                 shutil.copytree(ROOT / k / "img", dst / "img", dirs_exist_ok=True)
-            for f in (ROOT / k).glob("logo-*"):
-                shutil.copy(f, dst / f.name)
+            for f in (ROOT / k).iterdir():
+                if f.is_file() and f.name != "index.html":
+                    shutil.copy(f, dst / f.name)
