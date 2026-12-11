@@ -400,7 +400,7 @@ def build(key, b):
     sub("https://wa.me/573043635398?text=", "https://wa.me/%s?text=" % b["phone"])
     sub(",skokka:'D1',mileroticos:'D2',photoprepagos:'D3'", "")
     sub("'olRef'", "'%sRef'" % key, 0)
-    sub("Carrera 77B #48B-41, Laureles, Medellín", b.get("map_q") or place, 0)
+    sub("Carrera 77B #48B-41, Laureles, Medellín", place, 0)
     # Terapeutas, video y fachada no existen en los demos
     js = re.sub(r"  // Terapeutas\..*?\n\n", "", js, flags=re.S)
     js = re.sub(r"  \$\('ctaPic'\).*?\n", "", js)
@@ -417,6 +417,8 @@ def build(key, b):
            ("Estamos en %s. Escríbenos y te confirmamos el horario de hoy." % place) if b["addr"] else \
            ("Atendemos de %s%s. Estamos en Medellín, %s. Escríbenos y te enviamos la ubicación exacta." % (b["hours_h"].lower(), (", y " + b["sunday"].lower()) if b.get("sunday") else "", b["near"].lower()))
     sub("Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en la %s." % place, ubic)
+    if b.get("map_q"):
+        js = js.replace("encodeURIComponent('%s')" % place, "encodeURIComponent('%s')" % b["map_q"])
     if not b["addr"]:
         js = re.sub(r"<iframe title=\"Mapa\".*?</iframe><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"'\+MAPS\+'\">Cómo llegar ↗</a>", "'+waBtn+'", js)
     med = ""
