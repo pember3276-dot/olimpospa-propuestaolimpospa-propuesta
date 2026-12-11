@@ -80,8 +80,8 @@ BRANDS = {
     "thao": dict(
         real=True,
         name="Thao Spa", full="Thao Spa Medellín", domain="thaospa.com.co",
-        title="Thao Spa Medellín | Masajes Relajantes cerca a Laureles, Poblado y Manila",
-        desc="Descubre una experiencia de relajación única en Thao Spa Medellín. Spa para hombres y parejas en un ambiente exclusivo. Escríbenos por WhatsApp.",
+        title="Thao Spa Medellín | Masajes relajantes cerca de Laureles, Manila y El Poblado",
+        desc="Masajes relajantes en Medellín para hombres y parejas: cuerpo completo, piedras volcánicas y aromaterapia en un ambiente zen y privado. Escríbenos por WhatsApp.",
         keywords="spa Medellín, spa medellin, masajes Manila, masajes Poblado, masajes Medellín, spa Laureles, masajes relajantes, bienestar Medellín, Thao Spa",
         fonts="Montserrat+Alternates:wght@500;600;700&family=Montserrat:wght@500;600;700&family=Manrope:wght@400;500;600",
         head='"Montserrat Alternates","Helvetica Neue",Arial,sans-serif', serif='"Montserrat","Helvetica Neue",Arial,sans-serif', body='"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif',
@@ -408,6 +408,13 @@ def build(key, b):
     sub("Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en la %s." % place, ubic)
     if not b["addr"]:
         js = re.sub(r"<iframe title=\"Mapa\".*?</iframe><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"'\+MAPS\+'\">Cómo llegar ↗</a>", "'+waBtn+'", js)
+    med = ""
+    seo = pathlib.Path("/mnt/project-files/%s-seo/medicion.html" % key)
+    if prod and seo.exists():
+        # La medición (GTM + whatsapp_click) la mantiene el hilo de SEO; se quita el gtag propio para no duplicar
+        js = re.sub(r"  // Si GA4 está instalado.*?\n.*?\n.*?\n", "", js)
+        assert "gtag" not in js
+        med = seo.read_text(encoding="utf-8")
     assert "Olimpo" not in js and "olimpo" not in js, re.findall(r".{30}[Oo]limpo.{30}", js)
 
     out = f"""<!doctype html>
@@ -442,7 +449,7 @@ def build(key, b):
 {body}
 <script>
 {js}</script>
-</body>
+{med}</body>
 </html>
 """
     low = out.lower()
