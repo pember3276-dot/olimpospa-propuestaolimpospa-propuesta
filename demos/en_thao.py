@@ -112,11 +112,8 @@ PAIRS = [
  ('aria-label="Acciones rápidas"', 'aria-label="Quick actions"'),
  ('>Cómo llegar</a>', '>Directions</a>'),
  # Terapeutas (tarjetas)
- ('aria-label="Ampliar foto de Terapeuta ', 'aria-label="Enlarge photo of Therapist '),
+ ('aria-label="Ampliar foto de ', 'aria-label="Enlarge photo of '),
  (' de Thao Spa" style=', ', Thao Spa" style='),
- ('data-n="Terapeuta ', 'data-n="Therapist '),
- ('alt="Terapeuta ', 'alt="Therapist '),
- ('<b>Terapeuta ', '<b>Therapist '),
  ('Ampliar foto ›', 'Enlarge photo ›'),
  # Script
  ("'Reservar con '+o.name", "'Book with '+o.name"),
