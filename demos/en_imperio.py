@@ -23,9 +23,9 @@ PAIRS = [
  ('<span class="lang"><b>ES</b> · <a href="en/">EN</a></span>', '<span class="lang"><a href="../">ES</a> · <b>EN</b></span>'),
  ('<a href="en/" lang="en">English</a>', '<a href="../" lang="es">Español</a>'),
  # Portada
- ('<h1>Un refugio de bienestar <em>para cuerpo y mente.</em></h1>', '<h1>A wellness retreat <em>for body and mind.</em></h1>'),
- ('Una experiencia inigualable en un entorno de lujo y confort', 'An unmatched experience in a setting of luxury and comfort'),
- ('Masajes relajantes en Medellín, cerca a Laureles, Manila y El Poblado. Cuerpo completo, piedras volcánicas y aromaterapia con terapeutas profesionales.', 'Relaxing massages in Medellín, close to Laureles, Manila and El Poblado. Full body, hot stones and aromatherapy with professional therapists.'),
+ ('<h1>Descubre un templo de <em>relajación y bienestar.</em></h1>', '<h1>Discover a temple of <em>relaxation and wellness.</em></h1>'),
+ ('<p class="tagline">En el corazón de Medellín</p>', '<p class="tagline">In the heart of Medellín</p>'),
+ ('En Imperio Spa Massage, sumérgete en una atmósfera exclusiva, déjate consentir por nuestras terapeutas y disfruta de masajes que despiertan tus sentidos, liberan las tensiones y renuevan tu energía. Un templo dedicado al bienestar de tu cuerpo y la tranquilidad de tu mente.', 'At Imperio Spa Massage, immerse yourself in an exclusive atmosphere, let our therapists pamper you and enjoy massages that awaken your senses, release tension and renew your energy. A temple devoted to the wellbeing of your body and the calm of your mind.'),
  ('>Masajes y valores ↗', '>Massages and prices ↗'),
  ('>Ver terapeutas ↗', '>Meet the therapists ↗'),
  # Espacios
@@ -42,9 +42,9 @@ PAIRS = [
  ('Galería de los espacios de Imperio Spa. Toca una foto para ampliarla.', 'Gallery of the spaces at Imperio Spa. Tap a photo to enlarge it.'),
  # Terapeutas
  ('<span class="eyebrow">Nuestras terapeutas</span>', '<span class="eyebrow">Our therapists</span>'),
- ('Descubre un templo de relajación y bienestar en el corazón de Medellín', 'Discover a temple of relaxation and wellness in the heart of Medellín'),
+ ('Atención cálida, discreta y profesional', 'Warm, discreet and professional care'),
  ('En Imperio Spa Massage cada detalle ha sido cuidadosamente diseñado para ofrecerte una experiencia exclusiva.', 'At Imperio Spa Massage every detail has been carefully designed to offer you an exclusive experience.'),
- ('Déjate consentir por nuestras terapeutas y disfruta de masajes que liberan las tensiones y renuevan tu energía. Un templo dedicado al bienestar de tu cuerpo y la tranquilidad de tu mente.', 'Let our therapists pamper you and enjoy massages that release tension and renew your energy. A temple devoted to the wellbeing of your body and the calm of your mind.'),
+ ('Masajes relajantes cerca a Laureles, Manila y El Poblado: cuerpo completo, piedras volcánicas y aromaterapia. Escríbenos y te contamos qué terapeutas están disponibles hoy.', 'Relaxing massages close to Laureles, Manila and El Poblado: full body, hot stones and aromatherapy. Message us and we will tell you which therapists are available today.'),
  ('Ambiente exclusivo<', 'Exclusive setting<'),
  ('Piedras volcánicas<', 'Hot stones<'),
  ('Aromaterapia<', 'Aromatherapy<'),
@@ -105,6 +105,7 @@ PAIRS = [
  ('aria-label="Ampliar foto de ', 'aria-label="Enlarge photo of '),
  (' de Imperio Spa" style=', ', Imperio Spa" style='),
  ('Ampliar foto ›', 'Enlarge photo ›'),
+ ('Consulta disponibilidad ›', 'Check availability ›'),
  # Script
  ("'Reservar con '+o.name", "'Book with '+o.name"),
  ("'Ampliar foto: '", "'Enlarge photo: '"),

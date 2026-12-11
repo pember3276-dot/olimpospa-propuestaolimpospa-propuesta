@@ -1,0 +1,22 @@
+<!-- Medición Imperio Spa: Google Tag Manager GTM-KMR5M7HH (dentro del contenedor va GA4 G-HGVE1QYFC0).
+     Pegar justo antes de </body>, DESPUÉS del script que calcula el código de canal (REF).
+     Carga diferida: no afecta PageSpeed. El evento whatsapp_click va al dataLayer y GTM lo envía a GA4. -->
+<script>
+(function(){
+  window.dataLayer=window.dataLayer||[];
+  function ref(){try{return sessionStorage.getItem('imperioRef')||''}catch(e){return ''}}
+  // Cada toque en un enlace de WhatsApp
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+    if(a)dataLayer.push({event:'whatsapp_click',origen:ref()||'directo',texto_boton:(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,60)});
+  },true);
+  // Cargador diferido de GTM: primera interacción o 3,5 s
+  var hecho=false;
+  function cargar(){if(hecho)return;hecho=true;
+    dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var s=document.createElement('script');s.async=true;
+    s.src='https://www.googletagmanager.com/gtm.js?id=GTM-KMR5M7HH';document.head.appendChild(s);}
+  ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){addEventListener(ev,cargar,{once:true,passive:true})});
+  addEventListener('load',function(){setTimeout(cargar,3500)});
+})();
+</script>

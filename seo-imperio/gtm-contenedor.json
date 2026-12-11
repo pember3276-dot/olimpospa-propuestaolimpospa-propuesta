@@ -1,0 +1,182 @@
+{
+ "exportFormatVersion": 2,
+ "exportTime": "2026-12-11 21:30:00",
+ "containerVersion": {
+  "path": "accounts/6437153581/containers/327351672/versions/0",
+  "accountId": "6437153581",
+  "containerId": "327351672",
+  "containerVersionId": "0",
+  "container": {
+   "path": "accounts/6437153581/containers/327351672",
+   "accountId": "6437153581",
+   "containerId": "327351672",
+   "name": "imperiospa.com.co",
+   "publicId": "GTM-KMR5M7HH",
+   "usageContext": [
+    "WEB"
+   ]
+  },
+  "tag": [
+   {
+    "tagId": "1",
+    "name": "Google Analytics G-HGVE1QYFC0",
+    "type": "googtag",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "tagId",
+      "value": "G-HGVE1QYFC0"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479573"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "accountId": "6437153581",
+    "containerId": "327351672"
+   },
+   {
+    "tagId": "2",
+    "name": "GA4 - whatsapp_click",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "whatsapp_click"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "G-HGVE1QYFC0"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "origen"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - origen}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "texto_boton"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - texto_boton}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "3"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "accountId": "6437153581",
+    "containerId": "327351672"
+   }
+  ],
+  "trigger": [
+   {
+    "triggerId": "3",
+    "name": "Evento - whatsapp_click",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "whatsapp_click"
+       }
+      ]
+     }
+    ],
+    "accountId": "6437153581",
+    "containerId": "327351672"
+   }
+  ],
+  "variable": [
+   {
+    "variableId": "4",
+    "name": "DLV - origen",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "origen"
+     }
+    ],
+    "accountId": "6437153581",
+    "containerId": "327351672"
+   },
+   {
+    "variableId": "5",
+    "name": "DLV - texto_boton",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "texto_boton"
+     }
+    ],
+    "accountId": "6437153581",
+    "containerId": "327351672"
+   }
+  ],
+  "fingerprint": "0",
+  "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/6437153581/containers/327351672/versions/0"
+ }
+}

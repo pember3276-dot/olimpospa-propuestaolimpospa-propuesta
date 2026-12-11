@@ -44,19 +44,19 @@ BRANDS = {
         ig="https://www.instagram.com/imperiospa.med", tt="https://www.tiktok.com/@imperiospa_",
         logo_html='<span class="lg"><img class="sym" src="simbolo-imperio.png" alt="" width="200" height="194"><img class="wd" src="logo-imperio.png" alt="Imperio" width="400" height="72"></span>',
         hero_img="img/espacio-1.webp", hero_pos="50% 62%",
-        h1="Un refugio de bienestar <em>para cuerpo y mente.</em>",
-        tagline="Una experiencia inigualable en un entorno de lujo y confort",
-        sub="Masajes relajantes en Medellín, cerca a Laureles, Manila y El Poblado. Cuerpo completo, piedras volcánicas y aromaterapia con terapeutas profesionales.",
+        h1="Descubre un templo de <em>relajación y bienestar.</em>",
+        tagline="En el corazón de Medellín",
+        sub="En Imperio Spa Massage, sumérgete en una atmósfera exclusiva, déjate consentir por nuestras terapeutas y disfruta de masajes que despiertan tus sentidos, liberan las tensiones y renuevan tu energía. Un templo dedicado al bienestar de tu cuerpo y la tranquilidad de tu mente.",
         gal_title="Un espacio pensado para desconectarte",
         gallery=[("img/espacio-2.webp", "Recepción con el emblema de Imperio y velas"), ("img/espacio-1.webp", "Habitación con camilla, velas y palma"),
                  ("img/espacio-3.webp", "Habitación con camilla, palmas y luz cálida"), ("img/espacio-4.webp", "Habitación con camilla y espejo iluminado"),
                  ("img/espacio-5.webp", "Sala con cielo estrellado y sofá")],
         gal_note="Galería de los espacios de Imperio Spa.",
-        team_eyebrow="Nuestras terapeutas", team_h2="Descubre un templo de relajación y bienestar en el corazón de Medellín",
+        team_eyebrow="Nuestras terapeutas", team_h2="Atención cálida, discreta y profesional",
         team_p=["En Imperio Spa Massage cada detalle ha sido cuidadosamente diseñado para ofrecerte una experiencia exclusiva.",
-                "Déjate consentir por nuestras terapeutas y disfruta de masajes que liberan las tensiones y renuevan tu energía. Un templo dedicado al bienestar de tu cuerpo y la tranquilidad de tu mente."],
-        team=[("Camila", "terapeuta-1", "50% 4%"), ("Celeste", "terapeuta-2", "50% 14%"), ("Manu", "terapeuta-3", "50% 8%"),
-              ("Sara", "terapeuta-4", "50% 8%"), ("Gaby", "terapeuta-5", "50% 30%")],
+                "Masajes relajantes cerca a Laureles, Manila y El Poblado: cuerpo completo, piedras volcánicas y aromaterapia. Escríbenos y te contamos qué terapeutas están disponibles hoy."],
+        team=[("Camila", "terapeuta-1", "50% 0%"), ("Celeste", "terapeuta-2", "50% 12%"), ("Manu", "terapeuta-3", "50% 8%"),
+              ("Sara", "terapeuta-4", "50% 10%"), ("Gaby", "terapeuta-5", "50% 45%")],
         icons=[("i-wreath", "Ambiente exclusivo"), ("i-stones", "Piedras volcánicas"), ("i-lotus", "Aromaterapia")],
         pill="Bebida de bienvenida y ducha al inicio y al final",
         svc_note="Todos los masajes incluyen bebida de bienvenida y ducha al inicio y al final.",
@@ -182,7 +182,7 @@ def build(key, b):
     if not real:
         css += ".diosas{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.d-gal{grid-template-columns:repeat(3,1fr)}@media (max-width:1100px){.diosas{grid-template-columns:1fr}}@media (max-width:640px){.d-gal{grid-template-columns:1fr 1fr}}\n"
     else:
-        css += ".lang a{color:inherit;text-decoration:none}.lang a:hover{color:var(--gold)}.d-card{aspect-ratio:1/1.12}.vid .who img{width:auto;height:34px;border-radius:8px;padding:3px}\n"
+        css += ".lang a{color:inherit;text-decoration:none}.lang a:hover{color:var(--gold)}@media (min-width:1101px){.d-gal{grid-auto-rows:1fr}.d-gal .d-card{aspect-ratio:auto;height:100%;min-height:172px}.d-gal button.d-card img{position:absolute;inset:0}}.d-card.soon.brand{aspect-ratio:1/.82;cursor:pointer;text-decoration:none}.d-card.soon.brand img{width:34%;height:auto;object-fit:contain;margin-top:-30px}.vid .who img{width:auto;height:34px;border-radius:8px;padding:3px}\n"
     if key == "imperio":
         # Línea gráfica del sitio actual: degradado azul noche, dorado, Rubik y botones con texto púrpura
         css += ".lg{display:inline-flex;align-items:center;gap:10px}.nav .logo .sym{height:44px;width:auto}.nav .logo .wd{height:18px;width:auto}.foot .logo img{width:auto}.foot .lg{flex-direction:column;gap:8px;margin-bottom:16px}.foot .logo .sym{height:84px;margin:0}.foot .logo .wd{height:26px;margin:0}.laurel{display:none}h1,h2,h3,h4{letter-spacing:-.01em}.hero h1{font-weight:500}.head-c h2{font-weight:500}.hero,.end{background:linear-gradient(135deg,#1F2D3D 0%,#0F1720 100%)}.btn.dark{background:#fff;color:#633991;border-color:#E2D9E5}.btn.dark:hover{background:#F3ECF5}.tagline{color:#C9A55C}\n"
@@ -267,6 +267,8 @@ def build(key, b):
     addr_label = e(place) if b["addr"] else ("Thao Spa · Ver en Google Maps" if real else "Medellín · dirección por confirmar")
     if real:
         ph = "".join('<button type="button" class="d-card" data-n="%s" aria-label="Ampliar foto de %s"><img src="img/%s.webp" alt="%s de %s" style="object-position:%s" loading="lazy"><span><b>%s</b>Ampliar foto ›</span></button>' % (n, n, f, n, e(b["name"]), pos, n) for n, f, pos in b["team"])
+        if len(b["team"]) % 2:
+            ph += '<a class="d-card soon brand" data-wa="%s"><img src="%s" alt=""><span><b>%s</b>Consulta disponibilidad ›</span></a>' % (e(msg), "simbolo-imperio.png" if key == "imperio" else b["icon"], e(b["name"]))
 
     body = f"""
 {SYMBOLS}
