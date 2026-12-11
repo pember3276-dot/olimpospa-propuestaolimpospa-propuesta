@@ -38,7 +38,7 @@ BRANDS = {
                lite="#DDE2E8", strip="#F1EAF3", chip="#FBF3D9", g1="#FFFFFF", g2="#F3ECF5", lb="8,13,19"),
         icon="icono-imperio.png",
         phone="573012295396", phone_h="+57 301 229 5396",
-        addr="Carrera 77B #48B-41", zone="Laureles, Medellín", addr_ok=True,
+        addr="Carrera 77B #48B-41, interior 201", zone="Laureles, Medellín", addr_ok=True, map_q="Carrera 77B #48B-41, Laureles, Medellín",
         hours=("11:00", "19:00"), hours_h="Lunes a sábado de 11 am a 7 pm", sunday="Domingos bajo reserva",
         pay=["Efectivo: pesos colombianos y dólares", "Transferencia"], pay_ld="Cash, Bank transfer",
         ig="https://www.instagram.com/imperiospa.med", tt="https://www.tiktok.com/@imperiospa_",
@@ -400,7 +400,7 @@ def build(key, b):
     sub("https://wa.me/573043635398?text=", "https://wa.me/%s?text=" % b["phone"])
     sub(",skokka:'D1',mileroticos:'D2',photoprepagos:'D3'", "")
     sub("'olRef'", "'%sRef'" % key, 0)
-    sub("Carrera 77B #48B-41, Laureles, Medellín", place, 0)
+    sub("Carrera 77B #48B-41, Laureles, Medellín", b.get("map_q") or place, 0)
     # Terapeutas, video y fachada no existen en los demos
     js = re.sub(r"  // Terapeutas\..*?\n\n", "", js, flags=re.S)
     js = re.sub(r"  \$\('ctaPic'\).*?\n", "", js)

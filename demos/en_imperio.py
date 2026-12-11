@@ -116,7 +116,7 @@ PAIRS = [
  ("['Masaje a 4 manos',", "['4 hands massage',"), ("['Masaje a 6 manos',", "['6 hands massage',"),
  ("['Pareja',", "['Couple',"), ("['Pareja VIP',", "['Couple VIP',"),
  ("'Experiencia para parejas','Tenemos dos experiencias para parejas:'", "'Couples experience','We have two experiences for couples:'"),
- ("'Horario y ubicación','Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en la Carrera 77B #48B-41, Laureles, Medellín.", "'Hours and location','We are open Monday to Saturday from 11 am to 7 pm, and Sundays by appointment. We are at Carrera 77B #48B-41, Laureles, Medellín."),
+ ("'Horario y ubicación','Atendemos de lunes a sábado de 11 am a 7 pm, y domingos bajo reserva. Estamos en la Carrera 77B #48B-41, interior 201, Laureles, Medellín.", "'Hours and location','We are open Monday to Saturday from 11 am to 7 pm, and Sundays by appointment. We are at Carrera 77B #48B-41, interior 201, Laureles, Medellín."),
  ('<iframe title="Mapa"', '<iframe title="Map"'),
  ('">Cómo llegar ↗</a>', '">Directions ↗</a>'),
  ("'Quiero reservar','Perfecto. Toca el botón y te atendemos de inmediato por WhatsApp.'", "'I want to book','Great. Tap the button and we will help you right away on WhatsApp.'"),
