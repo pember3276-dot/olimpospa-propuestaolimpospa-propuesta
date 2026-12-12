@@ -124,7 +124,7 @@ PAIRS = [
 ]
 
 META = {
- 'title': 'Thao Spa Medellín | Relaxing massages near Laureles, Manila and El Poblado',
+ 'title': 'Thao Spa Medellín | Relaxing massages in Belén',
  'description': 'Relaxing massages in Medellín for men and couples: full body, hot stones and aromatherapy in a private, Zen-inspired setting. Message us on WhatsApp.',
  'keywords': 'Medellín spa, massage Medellín, massage El Poblado, massage Laureles, relaxing massage, couples massage Medellín, Thao Spa',
 }

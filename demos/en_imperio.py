@@ -25,7 +25,7 @@ PAIRS = [
  # Portada
  ('<h1>Descubre un templo de <em>relajación y bienestar.</em></h1>', '<h1>Discover a temple of <em>relaxation and wellness.</em></h1>'),
  ('<p class="tagline">En el corazón de Medellín</p>', '<p class="tagline">In the heart of Medellín</p>'),
- ('En Imperio Spa Massage, sumérgete en una atmósfera exclusiva, déjate consentir por nuestras terapeutas y disfruta de masajes que despiertan tus sentidos, liberan las tensiones y renuevan tu energía. Un templo dedicado al bienestar de tu cuerpo y la tranquilidad de tu mente.', 'At Imperio Spa Massage, immerse yourself in an exclusive atmosphere, let our therapists pamper you and enjoy massages that awaken your senses, release tension and renew your energy. A temple devoted to the wellbeing of your body and the calm of your mind.'),
+ ('En Imperio Spa Massage, sumérgete en una atmósfera exclusiva, déjate consentir por nuestras terapeutas y disfruta de masajes que liberan las tensiones y renuevan tu energía. Un templo dedicado al bienestar de tu cuerpo y la tranquilidad de tu mente.', 'At Imperio Spa Massage, immerse yourself in an exclusive atmosphere, let our therapists pamper you and enjoy massages that release tension and renew your energy. A temple devoted to the wellbeing of your body and the calm of your mind.'),
  ('>Masajes y valores ↗', '>Massages and prices ↗'),
  ('>Ver terapeutas ↗', '>Meet the therapists ↗'),
  # Espacios
@@ -124,7 +124,7 @@ PAIRS = [
 ]
 
 META = {
- 'title': 'Imperio Spa Medellín | Relaxing massages in Laureles, near Manila and El Poblado',
+ 'title': 'Imperio Spa Medellín | Relaxing massages in Laureles',
  'description': 'Discover a unique relaxation experience at Imperio Spa Medellín: massages for men and couples in an exclusive, private setting. Message us on WhatsApp.',
  'keywords': 'Medellín spa, massage Medellín, massage El Poblado, massage Laureles, relaxing massage, couples massage Medellín, Imperio Spa',
 }

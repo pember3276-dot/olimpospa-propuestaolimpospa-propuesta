@@ -87,6 +87,7 @@ PAIRS = [
  ('Domingos bajo reserva', 'Sundays by appointment'),
  ('Efectivo: pesos colombianos y dólares', 'Cash: Colombian pesos and US dollars'),
  ('<li>Transferencia</li>', '<li>Bank transfer</li>'),
+ ('<li>Tarjeta</li>', '<li>Card</li>'),
  ('<h3>Contacto</h3>', '<h3>Contact</h3>'),
  ('Cerca al C.C. Obelisco y a la estación Floresta', 'Near Obelisco mall and Floresta metro station'),
  ('Privacidad · Términos', 'Privacy · Terms'),
@@ -128,7 +129,7 @@ PAIRS = [
 
 META = {
  'title': 'Olimpo Spa Medellín | Relaxing Massages in Laureles',
- 'description': 'Discover a unique relaxation experience at Olimpo Spa Medellín. Professional massages in Laureles with personal attention in an exclusive setting. Book your appointment.',
+ 'description': 'Discover a unique relaxation experience at Olimpo Spa Medellín. Professional massages in Laureles with personal attention in an exclusive setting. Message us on WhatsApp.',
  'keywords': 'Medellín spa, massage Medellín, Laureles spa, relaxing massage, wellness Medellín, Olimpo Spa',
  'og:description': 'Relaxing massages in Laureles, Medellín, in an exclusive Greek-inspired setting. Monday to Saturday, 11 am to 7 pm. Book on WhatsApp.',
  'twitter:description': 'Relaxing massages in Laureles, Medellín, in an exclusive Greek-inspired setting. Book on WhatsApp.',
@@ -136,7 +137,7 @@ META = {
 }
 LD = {
  'Spa de masajes relajantes en Laureles, Medellín, con ambiente de inspiración griega, habitaciones privadas y atención personalizada. Reservas por WhatsApp.': 'Relaxing massage spa in Laureles, Medellín, with a Greek-inspired setting, private rooms and personal attention. Bookings on WhatsApp.',
- 'Efectivo, Transferencia bancaria': 'Cash, Bank transfer',
+ 'Efectivo, Transferencia bancaria, Tarjeta de crédito, Tarjeta débito': 'Cash, Bank transfer, Credit Card, Debit Card',
  'Masajes y valores': 'Massages and prices',
  'Masaje Olimpo': 'Olimpo massage', 'Masaje Spartacus': 'Spartacus massage', 'Masaje Gladiador': 'Gladiador massage',
  'Masaje Fuego divino': 'Fuego divino massage', 'Masaje a 4 manos': '4 hands massage', 'Masaje a 6 manos': '6 hands massage',
