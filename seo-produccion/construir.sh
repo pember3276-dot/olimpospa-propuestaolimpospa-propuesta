@@ -5,6 +5,8 @@ set -e
 D="$1"; rm -rf "$D"; mkdir -p "$D/img" "$D/fuentes"
 cp seo-produccion/fuentes/*.woff2 "$D/fuentes/"
 cp seo-produccion/robots.txt seo-produccion/sitemap.xml seo-produccion/llms.txt seo-produccion/google*.html "$D/"
+# Clave de IndexNow (Bing): archivo de 32 caracteres en la raíz
+cp seo-produccion/[0-9a-f]*[0-9a-f].txt "$D/"
 cp seo-produccion/htaccess.txt "$D/.htaccess"
 cp v4-2/img/video.mp4 v4-2/img/og.jpg "$D/img/"
 python3 - "$D" <<'PY'
